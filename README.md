@@ -24,6 +24,8 @@ Aucune installation n'est nécessaire.
 ├── fonts.css, fonts/     polices de l'accueil
 ├── notifications.js      dépendances de l'accueil
 ├── email-decode.min.js
+├── menus-pascal.css/.js  les 3 menus du haut de chaque page
+├── musique/              lecteur de musique (index.html + morceaux .mp3)
 └── 000_Css_Full/         un dossier par page
     ├── _rapport.csv      rapport de génération (source, fichiers copiés)
     ├── gradient/
@@ -35,6 +37,20 @@ Aucune installation n'est nécessaire.
 
 Chaque dossier d'outil est autonome. Il contient sa page et les fichiers dont elle a
 besoin, et ses liens mènent vers les autres outils et vers l'accueil (`../../index.html`).
+
+## Les menus du haut de chaque page
+
+Chaque page commence par trois barres, sur le modèle des autres sites de Pascal :
+
+1. **Menu principal** : Accueil et liens vers les autres sites (Menu Rapide, Aléatoire, Bannières, Musique, Arts, Vidéos…).
+2. **Réseaux sociaux** : Pinterest, Flickr, Tumblr, X et YouTube, avec leurs icônes intégrées (aucun chargement externe).
+3. **Barre d'outils** :
+   - **♫ Musique** ouvre le lecteur `musique/index.html` dans une petite fenêtre ;
+   - **Police** change la police des menus ;
+   - **⌂ Accueil** ramène à l'accueil ;
+   - **Clair / Sombre** change le thème de toute la page, en accord avec le bouton de thème du site.
+
+Les morceaux `.mp3` sont exclus du dépôt GitHub (voir plus bas) : le lecteur ne fonctionne qu'avec la copie locale.
 
 ## Les pages
 
@@ -92,21 +108,18 @@ Les fichiers suivants sont exclus par le [`.gitignore`](.gitignore) :
   outil. Les outils fonctionnent normalement, mais avec une police de secours du système au
   lieu des polices d'origine. Seul l'accueil garde ses polices.
 
-## Régénération
+## Modifier les pages
 
-Les pages sont produites à partir de la copie du site faite avec Cyotek WebCopy. Les
-scripts se trouvent dans le dossier `_tools` du dossier parent et ne font pas partie de
-ce dépôt :
+Les pages ont été produites une fois pour toutes à partir de la copie du site faite avec
+Cyotek WebCopy, par des scripts de génération et de traduction. Ces scripts et la copie
+d'origine ne sont plus conservés. Pour faire une modification, éditez directement les
+fichiers HTML.
 
-```
-python -I _tools/make_drawers.py . --racine --out 000_Css_Full --accueil index --sous 000_Css_Full
-python -I _tools/traduire.py apply 000_Css_Full
-```
-
-- `make_drawers.py` crée la structure, copie les dépendances et réécrit les liens. Il
-  retire aussi les traceurs et les liens « À propos », et injecte le correctif de contraste.
-- `traduire.py` applique la traduction française à partir des dictionnaires `fr.json`
-  et `fr_js.json`.
+- **Menus du haut** : `menus-pascal.css` (apparence) et `menus-pascal.js` (liens, icônes,
+  boutons). Ces deux fichiers sont partagés par toutes les pages.
+- **Correctif de contraste** : la balise `<style id="fr-contraste">` dans chaque page.
+- **Lecteur de musique** : `musique/index.html` est écrit à la main. Ajoutez une ligne
+  `<figure class="card">…</figure>` par nouveau morceau.
 
 ## Crédits
 
