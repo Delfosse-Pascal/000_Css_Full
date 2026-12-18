@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog CSS — Astuces, tutoriels et guides | CSSTools.io</title>
+  <meta name="description" content="Apprenez le CSS grâce à des tutoriels, astuces et guides pratiques. Des dégradés au glassmorphism, maîtrisez les techniques CSS modernes avec le blog CSSTools.io.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="blog.html">
+  <link rel="alternate" hreflang="x-default" href="blog.html">
+  <link rel="alternate" hreflang="en" href="blog.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/blog">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/blog">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/blog">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Blog CSS — Astuces, tutoriels et guides | CSSTools.io">
+  <meta property="og:description" content="Apprenez le CSS grâce à des tutoriels, astuces et guides pratiques. Des dégradés au glassmorphism, maîtrisez les techniques CSS modernes.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/blog">
+  <meta property="og:site_name" content="CSSTools.io">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog CSS — Astuces, tutoriels et guides | CSSTools.io">
+  <meta name="twitter:description" content="Apprenez le CSS grâce à des tutoriels, astuces et guides pratiques.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Fonts -->
+  <link href="fonts-1.css" rel="stylesheet">
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "CSSTools.io Blog",
+    "url": "https://csstools.io/blog",
+    "description": "CSS tutorials, tips and guides for developers and designers."
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28;
+      --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0;
+      --accent: #7c6fff; --accent2: #ff6fb0;
+      --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace;
+      --serif: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Light Theme */
+    :root.light {
+      --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2;
+      --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a;
+      --accent: #6c5ce7; --accent2: #e84393;
+    }
+
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Skip Link */
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+    .skip-link:focus { top: 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Header */
+    header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+    :root.light header { background: rgba(255,255,255,0.88); }
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    nav { display: flex; gap: 6px; align-items: center; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; }
+    .nav-link:hover { color: var(--text); border-color: var(--accent); }
+    .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+
+    /* Theme Toggle */
+    .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.2s; flex-shrink: 0; }
+    .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root.light .theme-toggle .icon-sun { display: block; }
+    :root.light .theme-toggle .icon-moon { display: none; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .badge { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+
+    /* Blog Hero */
+    .blog-hero { text-align: center; padding: 80px 32px 60px; position: relative; overflow: hidden; }
+    .blog-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124,111,255,0.12), transparent); pointer-events: none; }
+    .blog-hero-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .blog-hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
+    .blog-hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .blog-hero p { font-size: 1rem; color: var(--muted); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+    /* Filter Tags */
+    .filter-bar { display: flex; justify-content: center; gap: 8px; padding: 0 32px 48px; flex-wrap: wrap; }
+    .filter-tag { background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: all 0.18s; letter-spacing: 0.03em; }
+    .filter-tag:hover { border-color: var(--accent); color: var(--text); }
+    .filter-tag.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+
+    /* Blog Grid */
+    .blog-section { max-width: 1100px; margin: 0 auto; padding: 0 32px 80px; width: 100%; }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+
+    /* Blog Card */
+    .blog-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; color: var(--text); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+    .blog-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(124,111,255,0.14); }
+
+    .card-thumbnail { height: 180px; position: relative; overflow: hidden; }
+    .card-thumbnail svg { width: 100%; height: 100%; display: block; }
+
+    .card-body { padding: 22px 24px 26px; flex: 1; display: flex; flex-direction: column; }
+    .card-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .card-category { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: rgba(124,111,255,0.1); padding: 3px 9px; border-radius: 6px; }
+    .card-date { font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+    .card-body h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; line-height: 1.35; }
+    .card-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .card-read-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.78rem; font-weight: 700; color: var(--accent); transition: gap 0.15s; }
+    .blog-card:hover .card-read-more { gap: 10px; }
+    .card-read-more::after { content: '→'; font-size: 0.9rem; }
+
+    /* Featured Card (first post) */
+    .blog-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; }
+    .blog-card.featured .card-thumbnail { height: 100%; min-height: 260px; }
+    .blog-card.featured .card-body { padding: 32px 36px; justify-content: center; }
+    .blog-card.featured .card-body h3 { font-size: 1.4rem; }
+    .blog-card.featured .card-body p { font-size: 0.88rem; }
+
+    /* Footer */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+    .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+    .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+    .footer-links a:hover { opacity: 1; }
+    .tool-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .icon-gradient { background: linear-gradient(135deg, #7c6fff, #ff6fb0); }
+    .icon-shadow { background: linear-gradient(135deg, #1c1c28, #3a3a5c); border: 1px solid #3a3a5c; }
+    .icon-glass { background: linear-gradient(135deg, rgba(124,111,255,0.25), rgba(255,111,176,0.25)); border: 1px solid rgba(255,255,255,0.15); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+
+    /* Animations */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .blog-card { animation: fadeUp 0.5s ease both; }
+    .blog-card:nth-child(1) { animation-delay: 0s; }
+    .blog-card:nth-child(2) { animation-delay: 0.08s; }
+    .blog-card:nth-child(3) { animation-delay: 0.16s; }
+    .blog-card:nth-child(4) { animation-delay: 0.24s; }
+    .blog-card:nth-child(5) { animation-delay: 0.32s; }
+    .blog-card:nth-child(6) { animation-delay: 0.4s; }
+    .blog-card:nth-child(7) { animation-delay: 0.48s; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { padding: 14px 18px; }
+      nav { gap: 4px; }
+      .nav-link { font-size: 0.65rem; padding: 6px 10px; }
+      .badge { display: none; }
+      .blog-hero { padding: 60px 20px 40px; }
+      .blog-section { padding: 0 18px 60px; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-card.featured { grid-template-columns: 1fr; }
+      .blog-card.featured .card-thumbnail { min-height: 180px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+  
+    /* === Blog Mobile === */
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      .logo { font-size: 1.05rem; }
+      nav { gap: 4px; flex-wrap: wrap; width: 100%; order: 3; }
+      .nav-link { font-size: 0.62rem; padding: 5px 9px; border-radius: 6px; }
+      .badge { display: none; }
+      .header-right { gap: 6px; }
+      .lang-select { font-size: 0.62rem; padding: 5px 6px; }
+      .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; }
+      .blog-hero { padding: 40px 16px 30px; }
+      .blog-hero h1 { font-size: 1.8rem; }
+      .filter-bar { padding: 0 16px 30px; gap: 6px; }
+      .filter-btn { font-size: 0.65rem; padding: 6px 12px; }
+      .blog-grid { grid-template-columns: 1fr; gap: 16px; padding: 0 16px 60px; }
+      .blog-card.featured { grid-column: auto; display: flex; flex-direction: column; }
+      .blog-card.featured .card-body { padding: 18px; }
+      .card-gradient { height: 140px; }
+      .card-body { padding: 18px; }
+      .card-body h3 { font-size: 0.92rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 480px) {
+      nav { gap: 3px; }
+      .nav-link { font-size: 0.58rem; padding: 4px 7px; }
+      .blog-hero h1 { font-size: 1.5rem; }
+    }
+
+  
+    /* Hamburger nav (responsive) */
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+  <meta name="keywords" content="css tutorial, css tips, css guide, learn css, css techniques, web design blog, frontend development">
+  <!-- Google AdSense -->
+<style id="fr-contraste">
+/* fr-contraste : correctifs de lisibilité (WCAG AA ≥ 4.5:1 texte, ≥ 3:1 grand texte/icônes), thèmes sombre ET clair.
+   Injecté en fin de <head> de chaque tiroir par make_drawers.py. Ne touche aucun texte ni code, seulement des couleurs.
+   Aperçus produits par les outils (#previewBox…) exclus : leurs couleurs sont le résultat de l'outil. */
+
+/* 1. Palette partagée : texte atténué et accent, au plus près des couleurs d'origine */
+:root { --muted: #9191b6 !important; --accent: #9085ff !important; }            /* sombre : 3.6–4.25 -> ≥ 4.6 */
+:root.light, .light { --muted: #636380 !important; --accent: #6153d0 !important; } /* clair : 4.2–4.49 -> ≥ 4.6 */
+
+/* 2. Texte blanc sur fond accent (uni ou dégradé accent -> rose) : accent éclairci trop clair pour un fond, rose d'origine
+      trop clair pour du blanc -> variables redéfinies localement sur ces seuls éléments (fond et texte fixés ensemble) */
+:is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6e63e3 !important; --accent2: #b8507f !important;
+}
+:root.light :is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6153d0 !important; --accent2: #cc3b81 !important;
+}
+:is(button, .copy-btn).copied { color: #ffffff !important; background: #1e8549 !important; }  /* « Copié ! » vert : 2.1 -> 4.7 */
+.lang-badge { color: #ffffff !important; background: linear-gradient(135deg, #c2410c, #b91c1c) !important; }
+
+/* 3. Pictos décoratifs et étiquettes posés sur un dégradé : glyphe blanc + ombre portée (fond dégradé, cf. règle) */
+.tool-icon[class*="icon-"] { box-shadow: inset 0 0 0 40px rgba(0, 0, 0, .4) !important; }  /* voile sous le glyphe */
+.tool-icon[class*="icon-"], .bg-preset { color: #ffffff !important; text-shadow: 0 0 2px rgba(0, 0, 0, .9), 0 1px 3px rgba(0, 0, 0, .7) !important; }
+
+/* 3b. Logo : « Tools » codé en dur à #7070a0 */
+.logo > span, .sb-logo > span { -webkit-text-fill-color: var(--muted) !important; }
+
+/* 4. Pastille de notification et étiquettes posées sur les nuances */
+.ctn-dot { color: #0a0a0f !important; }
+.color-tag { color: #ffffff !important; background-color: rgba(0, 0, 0, .72) !important; }
+
+/* 5. Liens sans style du contenu (bleu par défaut illisible sur fond sombre) */
+:root:not(.light) :is(p, li, td, dd, .faq-a, .faq-body) a:not([class]) { color: #9085ff !important; }
+
+/* 6. Blocs de code en thème clair : couleur pastel prévue pour le sombre -> encre foncée + fond clair explicites */
+:root.light :is(pre, .code-block):not(#previewBox *) { color: #2f2c6e !important; background-color: #f2f2f7 !important; }
+
+/* 7. Libellés posés sur l'aperçu sombre (ce ne sont pas des résultats) */
+.preview-label, .preview-state-label { color: rgba(255, 255, 255, .78) !important; }
+
+/* 8. Accueil : couleurs des cartes d'outils, version foncée en thème clair, éclaircie pour l'indigo en sombre */
+.tc-indigo { --tc-accent: #818cf8 !important; }
+:root.light .tc-cyan { --tc-accent: #0e7490 !important; }
+:root.light .tc-green { --tc-accent: #15803d !important; }
+:root.light .tc-amber { --tc-accent: #b45309 !important; }
+:root.light .tc-teal { --tc-accent: #0f766e !important; }
+:root.light .tc-sky { --tc-accent: #0369a1 !important; }
+:root.light .tc-lime { --tc-accent: #4d7c0f !important; }
+:root.light .tc-orange { --tc-accent: #c2410c !important; }
+:root.light .tc-indigo { --tc-accent: #4f46e5 !important; }
+:root.light .tc-purple { --tc-accent: #6153d0 !important; }
+
+/* 9. Tableau « animations » : couleurs en ligne prévues pour le sombre */
+:root.light td[style*="#2ecc71"] { color: #1e7b45 !important; }
+:root.light td[style*="#f7c948"] { color: #8a6100 !important; }
+:root.light td[style*="#e74c3c"] { color: #b52a1c !important; }
+
+/* 10. Pictogrammes de couleur de la barre latérale (la couleur EST l'information) : contour pour rester visibles (≥ 3:1) */
+:root:not(.light) .sb-icon { -webkit-text-stroke: 1px rgba(255, 255, 255, .6); }
+:root.light .sb-icon { -webkit-text-stroke: 1px rgba(0, 0, 0, .5); }
+
+/* 11. Blog : sélecteur de langue du menu latéral sans style (bleu lien par défaut) */
+#navSidebar div:not(.lang-switcher) > a.lang-opt { color: #9191b6 !important; }
+#navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #f0f0ff !important; font-weight: 700; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt { color: #636380 !important; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #1a1a2e !important; }
+</style>
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="../../index.html" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;padding:8px 16px;">
+    <a href="blog.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/blog" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/blog" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/blog" class="lang-opt">ZH</a>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="../shades-of-blue/shades-of-blue.html" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="../shades-of-green/shades-of-green.html" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="../shades-of-red/shades-of-red.html" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="../shades-of-purple/shades-of-purple.html" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="../shades-of-yellow/shades-of-yellow.html" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="../shades-of-pink/shades-of-pink.html" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="../shades-of-orange/shades-of-orange.html" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="../shades-of-gray/shades-of-gray.html" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="../shades-of-brown/shades-of-brown.html" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="../shades-of-black/shades-of-black.html" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="blog.html" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="../privacy/privacy.html" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="../../index.html" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  
+
+  <main id="main-content">
+    <section class="blog-hero">
+      <div class="blog-hero-eyebrow">Blog CSSTools</div>
+      <h1>Astuces CSS, <span>tutoriels</span> et guides</h1>
+      <p>Des articles pratiques pour maîtriser le CSS moderne — des dégradés et des ombres aux techniques de mise en page et aux tendances du design.</p>
+    </section>
+
+    <div class="filter-bar">
+      <button class="filter-tag active" data-filter="all">Tous les articles</button>
+      <button class="filter-tag" data-filter="tutorial">Tutoriels</button>
+      <button class="filter-tag" data-filter="guide">Guides</button>
+      <button class="filter-tag" data-filter="tips">Astuces</button>
+      <button class="filter-tag" data-filter="trends">Tendances</button>
+    </div>
+
+    <div class="blog-section">
+      <div class="blog-grid" id="blogGrid">
+
+        <a href="https://csstools.io/blog/css-one-liners-replace-javascript" class="blog-card" data-category="tips">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="5 CSS one-liners that replaced JavaScript" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="20" y="28" width="155" height="144" rx="8" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.2)" stroke-width="1"></rect>
+              <text x="30" y="52" fill="rgba(248,113,113,0.6)" font-family="DM Mono,monospace" font-size="9">// JS (old way)</text>
+              <text x="30" y="70" fill="rgba(248,113,113,0.45)" font-family="DM Mono,monospace" font-size="8">window.addEventListener(</text>
+              <text x="30" y="84" fill="rgba(248,113,113,0.45)" font-family="DM Mono,monospace" font-size="8">  'scroll', () => {</text>
+              <text x="30" y="98" fill="rgba(248,113,113,0.45)" font-family="DM Mono,monospace" font-size="8">  // 40 more lines</text>
+              <text x="30" y="112" fill="rgba(248,113,113,0.45)" font-family="DM Mono,monospace" font-size="8">  ...</text>
+              <text x="30" y="126" fill="rgba(248,113,113,0.45)" font-family="DM Mono,monospace" font-size="8">});</text>
+              <text x="185" y="100" fill="rgba(124,111,255,0.9)" font-family="Syne,sans-serif" font-size="18" font-weight="800">→</text>
+              <rect x="215" y="28" width="165" height="144" rx="8" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.2)" stroke-width="1"></rect>
+              <text x="225" y="52" fill="rgba(34,197,94,0.6)" font-family="DM Mono,monospace" font-size="9">/* CSS */</text>
+              <text x="225" y="80" fill="rgba(34,197,94,0.9)" font-family="DM Mono,monospace" font-size="11" font-weight="500">position: sticky;</text>
+              <text x="225" y="98" fill="rgba(34,197,94,0.5)" font-family="DM Mono,monospace" font-size="9">top: 0;</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Astuces</span><span class="card-date">juillet 2026</span></div>
+            <h3 class="card-title">5 one-liners CSS qui ont remplacé mon JavaScript</h3>
+            <p class="card-excerpt">Arrêtez d'écrire des écouteurs d'événements pour ce que le CSS gère nativement. Défilement fluide, positionnement collant, ratio d'aspect, troncature de texte — chacun avec une seule propriété.</p>
+            <span class="card-read-more">8 min de lecture</span>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/css-properties-devs-ignore" class="blog-card" data-category="tips">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS properties most devs ignore" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="16" y="20" width="108" height="34" rx="6" fill="rgba(124,111,255,0.1)" stroke="rgba(124,111,255,0.25)" stroke-width="1"></rect>
+              <text x="70" y="41" text-anchor="middle" fill="rgba(124,111,255,0.85)" font-family="DM Mono,monospace" font-size="9.5">gap: 1rem</text>
+              <rect x="16" y="64" width="130" height="34" rx="6" fill="rgba(255,111,176,0.1)" stroke="rgba(255,111,176,0.25)" stroke-width="1"></rect>
+              <text x="81" y="85" text-anchor="middle" fill="rgba(255,111,176,0.85)" font-family="DM Mono,monospace" font-size="9.5">object-fit: cover</text>
+              <rect x="16" y="108" width="122" height="34" rx="6" fill="rgba(34,197,94,0.1)" stroke="rgba(34,197,94,0.25)" stroke-width="1"></rect>
+              <text x="77" y="129" text-anchor="middle" fill="rgba(34,197,94,0.85)" font-family="DM Mono,monospace" font-size="9.5">isolation: isolate</text>
+              <rect x="16" y="152" width="140" height="34" rx="6" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.25)" stroke-width="1"></rect>
+              <text x="86" y="173" text-anchor="middle" fill="rgba(251,191,36,0.85)" font-family="DM Mono,monospace" font-size="9.5">caret-color: …</text>
+              <rect x="174" y="20" width="210" height="34" rx="6" fill="rgba(99,102,241,0.1)" stroke="rgba(99,102,241,0.25)" stroke-width="1"></rect>
+              <text x="279" y="41" text-anchor="middle" fill="rgba(160,160,255,0.85)" font-family="DM Mono,monospace" font-size="9">scroll-snap-type: x</text>
+              <rect x="174" y="64" width="190" height="34" rx="6" fill="rgba(124,111,255,0.1)" stroke="rgba(124,111,255,0.25)" stroke-width="1"></rect>
+              <text x="269" y="85" text-anchor="middle" fill="rgba(124,111,255,0.85)" font-family="DM Mono,monospace" font-size="9">writing-mode: vertical</text>
+              <rect x="174" y="108" width="210" height="34" rx="6" fill="rgba(255,111,176,0.1)" stroke="rgba(255,111,176,0.25)" stroke-width="1"></rect>
+              <text x="279" y="129" text-anchor="middle" fill="rgba(255,111,176,0.85)" font-family="DM Mono,monospace" font-size="9">mix-blend-mode: multiply</text>
+              <rect x="174" y="152" width="170" height="34" rx="6" fill="rgba(34,197,94,0.1)" stroke="rgba(34,197,94,0.25)" stroke-width="1"></rect>
+              <text x="259" y="173" text-anchor="middle" fill="rgba(34,197,94,0.85)" font-family="DM Mono,monospace" font-size="9">user-select: none</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Astuces</span><span class="card-date">juillet 2026</span></div>
+            <h3 class="card-title">Les propriétés CSS que j'utilise tous les jours et que la plupart des développeurs ignorent</h3>
+            <p class="card-excerpt">gap, object-fit, isolation, caret-color, scroll-snap, writing-mode : les propriétés CSS sous-utilisées, déjà présentes dans tous les navigateurs, qui amélioreront immédiatement la qualité de votre code.</p>
+            <span class="card-read-more">10 min de lecture</span>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/css-oklch-color-guide" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS oklch Color Guide illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0a0a1a"></rect>
+              <rect x="0" y="0" width="50" height="200" fill="oklch(0.7 0.25 0)" opacity="0.9"></rect>
+              <rect x="50" y="0" width="50" height="200" fill="oklch(0.7 0.25 45)" opacity="0.9"></rect>
+              <rect x="100" y="0" width="50" height="200" fill="oklch(0.7 0.25 90)" opacity="0.9"></rect>
+              <rect x="150" y="0" width="50" height="200" fill="oklch(0.7 0.25 145)" opacity="0.9"></rect>
+              <rect x="200" y="0" width="50" height="200" fill="oklch(0.7 0.25 200)" opacity="0.9"></rect>
+              <rect x="250" y="0" width="50" height="200" fill="oklch(0.7 0.25 255)" opacity="0.9"></rect>
+              <rect x="300" y="0" width="50" height="200" fill="oklch(0.7 0.25 300)" opacity="0.9"></rect>
+              <rect x="350" y="0" width="50" height="200" fill="oklch(0.7 0.25 330)" opacity="0.9"></rect>
+              <rect width="400" height="200" fill="url(#oklch-overlay)"></rect>
+              <defs>
+                <lineargradient id="oklch-overlay" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(10,10,26,0.5)"></stop>
+                  <stop offset="100%" stop-color="rgba(10,10,26,0.7)"></stop>
+                </lineargradient>
+              </defs>
+              <text x="200" y="88" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="DM Mono,monospace" font-size="14" font-weight="700">oklch(0.7 0.25 H)</text>
+              <text x="200" y="112" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="DM Mono,monospace" font-size="9">perceptually uniform color space</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Guide</span><span class="card-date">juillet 2026</span></div>
+            <h3 class="card-title">CSS oklch() : l'avenir de la couleur en CSS</h3>
+            <p class="card-excerpt">Maîtrisez oklch en CSS — le format de couleur perceptuellement uniforme qui facilite les palettes accessibles, adoucit les dégradés et rend les design systems cohérents. Guide complet avec exemples de code.</p>
+            <span class="card-read-more">15 min de lecture</span>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/css-container-queries" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Container Queries illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <!-- Wide container -->
+              <rect x="20" y="30" width="220" height="140" rx="12" fill="rgba(124,111,255,0.1)" stroke="rgba(124,111,255,0.35)" stroke-width="1.5"></rect>
+              <text x="30" y="50" fill="rgba(124,111,255,0.5)" font-family="DM Mono,monospace" font-size="8">container-type: inline-size</text>
+              <rect x="36" y="60" width="55" height="55" rx="8" fill="linear-gradient(135deg,#7c6fff,#ff6fb0)"></rect>
+              <rect x="36" y="60" width="55" height="55" rx="8" fill="#7c6fff" opacity="0.8"></rect>
+              <rect x="102" y="65" width="120" height="8" rx="4" fill="rgba(255,255,255,0.4)"></rect>
+              <rect x="102" y="80" width="90" height="6" rx="3" fill="rgba(255,255,255,0.2)"></rect>
+              <rect x="102" y="93" width="105" height="6" rx="3" fill="rgba(255,255,255,0.15)"></rect>
+              <text x="30" y="130" fill="rgba(255,111,176,0.6)" font-family="DM Mono,monospace" font-size="8">@container (min-width: 300px)</text>
+              <text x="30" y="144" fill="rgba(255,255,255,0.25)" font-family="DM Mono,monospace" font-size="8">flex-direction: row ✓</text>
+              <!-- Narrow container -->
+              <rect x="260" y="30" width="120" height="140" rx="12" fill="rgba(255,111,176,0.08)" stroke="rgba(255,111,176,0.25)" stroke-width="1.5"></rect>
+              <text x="268" y="50" fill="rgba(255,111,176,0.4)" font-family="DM Mono,monospace" font-size="7">container-type:</text>
+              <text x="268" y="60" fill="rgba(255,111,176,0.4)" font-family="DM Mono,monospace" font-size="7">inline-size</text>
+              <rect x="290" y="70" width="50" height="50" rx="8" fill="#7c6fff" opacity="0.7"></rect>
+              <rect x="275" y="128" width="90" height="7" rx="3" fill="rgba(255,255,255,0.3)"></rect>
+              <rect x="282" y="141" width="70" height="5" rx="2" fill="rgba(255,255,255,0.15)"></rect>
+              <text x="268" y="164" fill="rgba(124,111,255,0.5)" font-family="DM Mono,monospace" font-size="7">flex-direction: column</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Tutoriel</span><span class="card-date">juillet 2026</span></div>
+            <h3 class="card-title">Container queries CSS : le guide complet (2026)</h3>
+            <p class="card-excerpt">Maîtrisez @container — faites réagir vos composants à la taille de leur propre conteneur plutôt qu'à celle de la fenêtre. Syntaxe, types de conteneurs, unités cq, requêtes de style et 5 exemples concrets.</p>
+            <span class="card-read-more">16 min de lecture</span>
+          </div>
+        </a>
+
+
+        
+
+        <a href="https://csstools.io/blog/css-neumorphism-guide" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Neumorphism Guide illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#dde3ed"></rect>
+              <!-- Flat raised square -->
+              <rect x="50" y="55" width="80" height="80" rx="16" fill="#dde3ed" filter="url(#neu-shadow-flat)"></rect>
+              <!-- Pressed circle -->
+              <circle cx="200" cy="95" r="40" fill="#dde3ed" filter="url(#neu-shadow-pressed)"></circle>
+              <!-- Floating rounded rect -->
+              <rect x="265" y="55" width="80" height="80" rx="16" fill="#dde3ed" filter="url(#neu-shadow-float)"></rect>
+              <defs>
+                <filter id="neu-shadow-flat" x="-50%" y="-50%" width="200%" height="200%">
+                  <fedropshadow dx="-5" dy="-5" stddeviation="6" flood-color="rgba(255,255,255,0.9)"></fedropshadow>
+                  <fedropshadow dx="5" dy="5" stddeviation="6" flood-color="rgba(163,177,198,0.6)"></fedropshadow>
+                </filter>
+                <filter id="neu-shadow-pressed" x="-50%" y="-50%" width="200%" height="200%">
+                  <fedropshadow dx="4" dy="4" stddeviation="5" flood-color="rgba(163,177,198,0.55)"></fedropshadow>
+                  <fedropshadow dx="-4" dy="-4" stddeviation="5" flood-color="rgba(255,255,255,0.85)"></fedropshadow>
+                </filter>
+                <filter id="neu-shadow-float" x="-50%" y="-50%" width="200%" height="200%">
+                  <fedropshadow dx="-8" dy="-8" stddeviation="10" flood-color="rgba(255,255,255,0.95)"></fedropshadow>
+                  <fedropshadow dx="8" dy="8" stddeviation="10" flood-color="rgba(163,177,198,0.7)"></fedropshadow>
+                </filter>
+              </defs>
+              <text x="90" y="155" text-anchor="middle" fill="rgba(100,110,140,0.5)" font-family="DM Mono,monospace" font-size="9">flat</text>
+              <text x="200" y="155" text-anchor="middle" fill="rgba(100,110,140,0.5)" font-family="DM Mono,monospace" font-size="9">pressed</text>
+              <text x="305" y="155" text-anchor="middle" fill="rgba(100,110,140,0.5)" font-family="DM Mono,monospace" font-size="9">floating</text>
+              <text x="200" y="185" text-anchor="middle" fill="rgba(100,110,140,0.3)" font-family="DM Mono,monospace" font-size="9">box-shadow: -6px -6px 14px rgba(255,255,255,0.85), 6px 6px 14px ...</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-cat">Guide</span><span class="card-date">juillet 2026</span></div>
+            <h3 class="card-title">Neumorphism CSS : le guide complet du soft UI</h3>
+            <p class="card-excerpt">Maîtrisez la formule de l'ombre, les trois états d'interface (à plat, enfoncé, flottant), le thème sombre, des composants réels et les correctifs d'accessibilité — en CSS pur.</p>
+            <div class="card-read">14 min de lecture</div>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/css-scroll-driven-animations" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Scroll-Driven Animations illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <!-- Progress bar -->
+              <rect x="30" y="40" width="340" height="6" rx="3" fill="#1c1c28"></rect>
+              <rect x="30" y="40" width="220" height="6" rx="3" fill="url(#scroll-grad)"></rect>
+              <text x="30" y="32" fill="rgba(255,255,255,0.25)" font-family="DM Mono,monospace" font-size="9">scroll progress</text>
+              <text x="257" y="32" fill="rgba(255,111,176,0.6)" font-family="DM Mono,monospace" font-size="9">65%</text>
+              <!-- Scroll arrow -->
+              <line x1="200" y1="65" x2="200" y2="100" stroke="rgba(124,111,255,0.3)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <polygon points="200,105 195,96 205,96" fill="rgba(124,111,255,0.4)"></polygon>
+              <!-- Cards fading in -->
+              <rect x="30" y="115" width="100" height="60" rx="10" fill="#7c6fff" opacity="0.9"></rect>
+              <rect x="150" y="125" width="100" height="60" rx="10" fill="#7c6fff" opacity="0.55"></rect>
+              <rect x="270" y="135" width="100" height="60" rx="10" fill="#7c6fff" opacity="0.2"></rect>
+              <text x="80" y="150" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="DM Mono,monospace" font-size="8">entry 0%</text>
+              <text x="200" y="162" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="DM Mono,monospace" font-size="8">entry 50%</text>
+              <text x="320" y="172" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="DM Mono,monospace" font-size="8">entry 100%</text>
+              <defs>
+                <lineargradient id="scroll-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7c6fff"></stop>
+                  <stop offset="100%" stop-color="#ff6fb0"></stop>
+                </lineargradient>
+              </defs>
+              <text x="200" y="192" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-family="DM Mono,monospace" font-size="9">animation-timeline: view() — no JavaScript</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-cat">Tutoriel</span><span class="card-date">juillet 2026</span></div>
+            <h3 class="card-title">Animations CSS pilotées par le défilement : le guide complet (sans JavaScript)</h3>
+            <p class="card-excerpt">Maîtrisez animation-timeline avec 6 exemples pratiques — barres de progression, parallaxe, effets de révélation, réduction d'une barre de navigation collante et zoom d'image. En CSS pur.</p>
+            <div class="card-read">16 min de lecture</div>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/css-transitions-guide" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Transitions Guide illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="30" y="80" width="80" height="40" rx="8" fill="#2a2a3d" stroke="#7c6fff" stroke-width="1.5"></rect>
+              <text x="70" y="105" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="DM Mono,monospace" font-size="10">before</text>
+              <line x1="115" y1="100" x2="185" y2="100" stroke="#ff6fb0" stroke-width="1.5" stroke-dasharray="5 3"></line>
+              <rect x="190" y="70" width="110" height="60" rx="14" fill="#7c6fff" opacity="0.9"></rect>
+              <text x="245" y="105" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="DM Mono,monospace" font-size="10">after</text>
+              <path d="M 115 100 Q 150 65 185 100" stroke="#ff6fb0" stroke-width="1.5" fill="none" opacity="0.4"></path>
+              <text x="200" y="168" text-anchor="middle" fill="rgba(255,255,255,0.25)" font-family="DM Mono,monospace" font-size="10">transition: all 0.3s ease</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-cat">Guide</span><span class="card-date">juin 2026</span></div>
+            <h3 class="card-title">Transitions CSS : le guide complet des animations fluides</h3>
+            <p class="card-excerpt">Maîtrisez les transitions CSS avec les fonctions de temporisation, les courbes d'accélération, des conseils de performance et des motifs de survol concrets.</p>
+            <div class="card-read">12 min de lecture</div>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/css-loader-animations" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Loader Animations illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <circle cx="70" cy="100" r="28" fill="none" stroke="#2a2a3d" stroke-width="6"></circle>
+              <path d="M 70 72 A 28 28 0 0 1 98 100" stroke="#7c6fff" stroke-width="6" fill="none" stroke-linecap="round"></path>
+              <circle cx="160" cy="88" r="8" fill="#7c6fff" opacity="0.9"></circle>
+              <circle cx="180" cy="100" r="8" fill="#7c6fff" opacity="0.6"></circle>
+              <circle cx="200" cy="88" r="8" fill="#7c6fff" opacity="0.35"></circle>
+              <rect x="240" y="72" width="10" height="56" rx="4" fill="#7c6fff" opacity="0.9"></rect>
+              <rect x="257" y="80" width="10" height="40" rx="4" fill="#7c6fff" opacity="0.7"></rect>
+              <rect x="274" y="72" width="10" height="56" rx="4" fill="#7c6fff" opacity="0.55"></rect>
+              <rect x="291" y="84" width="10" height="32" rx="4" fill="#7c6fff" opacity="0.4"></rect>
+              <text x="200" y="168" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="DM Mono,monospace" font-size="10">spinner · dots · bars · ripple</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-cat">Tutoriel</span><span class="card-date">juin 2026</span></div>
+            <h3 class="card-title">Animations de chargement CSS : créer des spinners, des points et des barres de zéro</h3>
+            <p class="card-excerpt">Animations de chargement en CSS pur avec code complet — spinner, anneau, points rebondissants, barres et ondulation, avec accessibilité intégrée.</p>
+            <div class="card-read">10 min de lecture</div>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/css-variables-guide" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Variables Guide illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="20" y="20" width="170" height="160" rx="10" fill="#13131a" stroke="#2a2a3d" stroke-width="1"></rect>
+              <text x="35" y="50" fill="#7c6fff" font-family="DM Mono,monospace" font-size="10" font-weight="700">:root {</text>
+              <text x="45" y="68" fill="rgba(255,255,255,0.6)" font-family="DM Mono,monospace" font-size="9">--color: #7c6fff;</text>
+              <text x="45" y="84" fill="rgba(255,255,255,0.6)" font-family="DM Mono,monospace" font-size="9">--size: 16px;</text>
+              <text x="45" y="100" fill="rgba(255,255,255,0.6)" font-family="DM Mono,monospace" font-size="9">--radius: 8px;</text>
+              <text x="35" y="116" fill="#7c6fff" font-family="DM Mono,monospace" font-size="10" font-weight="700">}</text>
+              <line x1="195" y1="60" x2="225" y2="85" stroke="#ff6fb0" stroke-width="1.5" stroke-dasharray="4 2" opacity="0.7"></line>
+              <line x1="195" y1="100" x2="225" y2="115" stroke="#ff6fb0" stroke-width="1.5" stroke-dasharray="4 2" opacity="0.7"></line>
+              <rect x="230" y="40" width="150" height="120" rx="10" fill="#13131a" stroke="#2a2a3d" stroke-width="1"></rect>
+              <text x="245" y="65" fill="rgba(255,255,255,0.5)" font-family="DM Mono,monospace" font-size="9">color: var(--color);</text>
+              <text x="245" y="82" fill="rgba(255,255,255,0.5)" font-family="DM Mono,monospace" font-size="9">font-size: var(--size);</text>
+              <text x="245" y="99" fill="rgba(255,255,255,0.5)" font-family="DM Mono,monospace" font-size="9">border-radius: var(--r);</text>
+              <text x="200" y="178" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="DM Mono,monospace" font-size="10">CSS custom properties · dark mode · JS API</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-cat">Guide</span><span class="card-date">juin 2026</span></div>
+            <h3 class="card-title">Variables CSS : le guide complet des propriétés personnalisées</h3>
+            <p class="card-excerpt">Maîtrisez les propriétés personnalisées CSS — portée, valeurs de repli, thème sombre, design tokens et contrôle par JavaScript.</p>
+            <div class="card-read">13 min de lecture</div>
+          </div>
+        </a>
+
+        <a href="https://csstools.io/blog/how-to-center-a-div-css" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="How to center a div illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#12121e"></rect>
+              <rect x="20" y="20" width="360" height="160" rx="10" fill="none" stroke="#2a2a3d" stroke-width="1.5"></rect>
+              <rect x="150" y="75" width="100" height="50" rx="8" fill="#7c6fff" opacity="0.9"></rect>
+              <line x1="200" y1="20" x2="200" y2="75" stroke="#ff6fb0" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"></line>
+              <line x1="200" y1="125" x2="200" y2="180" stroke="#ff6fb0" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"></line>
+              <line x1="20" y1="100" x2="150" y2="100" stroke="#ff6fb0" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"></line>
+              <line x1="250" y1="100" x2="380" y2="100" stroke="#ff6fb0" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"></line>
+              <text x="200" y="106" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="DM Mono,monospace" font-size="11" font-weight="700">center</text>
+              <text x="200" y="185" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="10">justify-content: center; align-items: center;</text>
+            </svg>
+          </div>
+          <div class="card-body">
+
+          <div class="card-meta"><span class="card-cat">Tutoriel</span><span class="card-date">mai 2026</span></div>
+          <h3 class="card-title">Comment centrer une div en CSS : toutes les méthodes expliquées</h3>
+          <p class="card-excerpt">Flexbox, Grid, positionnement absolu, margin auto — toutes les méthodes de centrage fiables, avec des exemples de code fonctionnels.</p>
+          <div class="card-read">10 min de lecture</div>
+                  </div>
+        </a>
+        <a href="https://csstools.io/blog/css-grid-vs-flexbox" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Grid vs Flexbox illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <text x="100" y="30" text-anchor="middle" fill="rgba(124,111,255,0.6)" font-family="DM Mono,monospace" font-size="10">GRID</text>
+              <rect x="20" y="38" width="160" height="50" rx="5" fill="#7c6fff" opacity="0.15" stroke="#7c6fff" stroke-width="0.8"></rect>
+              <rect x="20" y="95" width="75" height="50" rx="5" fill="#7c6fff" opacity="0.15" stroke="#7c6fff" stroke-width="0.8"></rect>
+              <rect x="105" y="95" width="75" height="50" rx="5" fill="#7c6fff" opacity="0.15" stroke="#7c6fff" stroke-width="0.8"></rect>
+              <rect x="20" y="152" width="160" height="30" rx="5" fill="#7c6fff" opacity="0.15" stroke="#7c6fff" stroke-width="0.8"></rect>
+              <line x1="200" y1="20" x2="200" y2="190" stroke="#2a2a3d" stroke-width="1.5"></line>
+              <text x="300" y="30" text-anchor="middle" fill="rgba(255,111,176,0.6)" font-family="DM Mono,monospace" font-size="10">FLEX</text>
+              <rect x="215" y="38" width="40" height="144" rx="5" fill="#ff6fb0" opacity="0.15" stroke="#ff6fb0" stroke-width="0.8"></rect>
+              <rect x="263" y="38" width="60" height="144" rx="5" fill="#ff6fb0" opacity="0.15" stroke="#ff6fb0" stroke-width="0.8"></rect>
+              <rect x="331" y="38" width="50" height="144" rx="5" fill="#ff6fb0" opacity="0.15" stroke="#ff6fb0" stroke-width="0.8"></rect>
+            </svg>
+          </div>
+          <div class="card-body">
+
+          <div class="card-meta"><span class="card-cat">Guide</span><span class="card-date">mai 2026</span></div>
+          <h3 class="card-title">CSS Grid ou Flexbox : lequel choisir ?</h3>
+          <p class="card-excerpt">La différence essentielle, quand utiliser l'un ou l'autre, comment les combiner, et un tableau de décision pour des cas concrets.</p>
+          <div class="card-read">11 min de lecture</div>
+                  </div>
+        </a>
+        <a href="https://csstools.io/blog/css-button-design" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Button Design illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="btn-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7c6fff"></stop>
+                  <stop offset="100%" style="stop-color:#ff6fb0"></stop>
+                </lineargradient>
+              </defs>
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="40" y="30" width="100" height="38" rx="8" fill="url(#btn-g)" filter="drop-shadow(0 4px 12px rgba(124,111,255,0.5))"></rect>
+              <text x="90" y="54" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-size="12" font-weight="700">Solid</text>
+              <rect x="160" y="30" width="100" height="38" rx="8" fill="none" stroke="#7c6fff" stroke-width="2"></rect>
+              <text x="210" y="54" text-anchor="middle" fill="#7c6fff" font-family="Syne,sans-serif" font-size="12" font-weight="700">Outline</text>
+              <rect x="280" y="30" width="85" height="38" rx="19" fill="url(#btn-g)" filter="drop-shadow(0 4px 12px rgba(124,111,255,0.4))"></rect>
+              <text x="322" y="54" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-size="12" font-weight="700">Pill</text>
+              <rect x="40" y="90" width="100" height="38" rx="8" fill="rgba(124,111,255,0.1)"></rect>
+              <text x="90" y="114" text-anchor="middle" fill="#7c6fff" font-family="Syne,sans-serif" font-size="12" font-weight="700">Soft</text>
+              <rect x="160" y="90" width="100" height="38" rx="8" fill="#7c6fff" filter="drop-shadow(0 0 12px rgba(124,111,255,0.7))"></rect>
+              <text x="210" y="114" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-size="12" font-weight="700">Glow</text>
+              <rect x="280" y="90" width="85" height="38" rx="8" fill="none"></rect>
+              <text x="322" y="114" text-anchor="middle" fill="#7c6fff" font-family="Syne,sans-serif" font-size="12" font-weight="700">Ghost</text>
+              <text x="200" y="168" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="DM Mono,monospace" font-size="10">solid · outline · ghost · gradient · soft · glow</text>
+            </svg>
+          </div>
+          <div class="card-body">
+
+          <div class="card-meta"><span class="card-cat">Tutoriel</span><span class="card-date">mai 2026</span></div>
+          <h3 class="card-title">Boutons CSS : styles, effets de survol et bonnes pratiques</h3>
+          <p class="card-excerpt">Boutons pleins, contourés, fantômes, en dégradé et lumineux — avec accessibilité, tailles et code prêt pour la production.</p>
+          <div class="card-read">12 min de lecture</div>
+                  </div>
+        </a>
+        <a href="https://csstools.io/blog/css-border-radius-guide" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Border Radius illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="br-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7c6fff"></stop>
+                  <stop offset="100%" style="stop-color:#ff6fb0"></stop>
+                </lineargradient>
+              </defs>
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="30" y="40" width="70" height="55" rx="0" fill="url(#br-g)" opacity="0.8"></rect>
+              <rect x="120" y="40" width="70" height="55" rx="8" fill="url(#br-g)" opacity="0.8"></rect>
+              <rect x="210" y="40" width="70" height="55" rx="20" fill="url(#br-g)" opacity="0.8"></rect>
+              <rect x="300" y="40" width="70" height="55" rx="27" fill="url(#br-g)" opacity="0.8"></rect>
+              <circle cx="65" cy="145" r="28" fill="url(#br-g)" opacity="0.8"></circle>
+              <rect x="115" y="117" width="80" height="56" rx="28" fill="url(#br-g)" opacity="0.8"></rect>
+              <rect x="215" y="120" width="65" height="50" rx="10 10 0 0" fill="url(#br-g)" opacity="0.8"></rect>
+              <text x="200" y="192" text-anchor="middle" fill="rgba(255,255,255,0.25)" font-family="DM Mono,monospace" font-size="10">0px · 8px · 20px · pill · 50% · blob</text>
+            </svg>
+          </div>
+          <div class="card-body">
+
+          <div class="card-meta"><span class="card-cat">Guide</span><span class="card-date">mai 2026</span></div>
+          <h3 class="card-title">CSS border-radius : le guide complet des coins arrondis</h3>
+          <p class="card-excerpt">Notation abrégée, coins elliptiques, formes en pilule, blobs organiques et animations — la référence complète de border-radius.</p>
+          <div class="card-read">9 min de lecture</div>
+                  </div>
+        </a>
+        <a href="https://csstools.io/blog/css-neon-text-effect" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Neon Text Effect illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#050508"></rect>
+              <filter id="neon-blur">
+                <fegaussianblur stddeviation="3" result="blur"></fegaussianblur>
+                <femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
+              </filter>
+              <text x="200" y="85" text-anchor="middle" fill="#7c6fff" font-family="Syne,sans-serif" font-size="36" font-weight="800" filter="url(#neon-blur)" opacity="0.4">NEON</text>
+              <text x="200" y="85" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-size="36" font-weight="800" opacity="0.95">NEON</text>
+              <text x="200" y="125" text-anchor="middle" fill="#ff6fb0" font-family="Syne,sans-serif" font-size="22" font-weight="800" filter="url(#neon-blur)" opacity="0.5">GLOW</text>
+              <text x="200" y="125" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-size="22" font-weight="800" opacity="0.9">GLOW</text>
+              <text x="200" y="168" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="DM Mono,monospace" font-size="10">text-shadow: 0 0 20px #7c6fff</text>
+            </svg>
+          </div>
+          <div class="card-body">
+
+          <div class="card-meta"><span class="card-cat">Tutoriel</span><span class="card-date">mai 2026</span></div>
+          <h3 class="card-title">Effet de texte néon en CSS : texte lumineux avec text-shadow</h3>
+          <p class="card-excerpt">Créez un texte néon lumineux avec des text-shadow en couches. Variantes de couleur, animation de scintillement et générateur gratuit.</p>
+          <div class="card-read">8 min de lecture</div>
+                  </div>
+        </a>
+        <a href="https://csstools.io/blog/css-step-animations-sprite-sheets" class="blog-card" data-category="tutorial">
+                    <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Step Animations illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="20" y="60" width="52" height="80" rx="4" fill="#7c6fff" opacity="0.9"></rect>
+              <rect x="82" y="60" width="52" height="80" rx="4" fill="#7c6fff" opacity="0.7"></rect>
+              <rect x="144" y="60" width="52" height="80" rx="4" fill="#7c6fff" opacity="0.5"></rect>
+              <rect x="206" y="60" width="52" height="80" rx="4" fill="#7c6fff" opacity="0.35"></rect>
+              <rect x="268" y="60" width="52" height="80" rx="4" fill="#7c6fff" opacity="0.2"></rect>
+              <rect x="330" y="60" width="52" height="80" rx="4" fill="#7c6fff" opacity="0.1"></rect>
+              <line x1="20" y1="155" x2="382" y2="155" stroke="#ff6fb0" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.5"></line>
+              <text x="46" y="175" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">1</text>
+              <text x="108" y="175" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">2</text>
+              <text x="170" y="175" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">3</text>
+              <text x="232" y="175" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">4</text>
+              <text x="294" y="175" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">5</text>
+              <text x="356" y="175" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">6</text>
+              <text x="200" y="35" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="DM Mono,monospace" font-size="11">steps(6, end)</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Tutoriel</span><span class="card-date">20 mai 2026</span></div>
+            <h3>Animations par étapes en CSS : sprite sheets sans JavaScript</h3>
+            <p>Comment fonctionne CSS steps(), pourquoi les images d'un sprite s'empilent, les termes de saut expliqués et une recette d'effet machine à écrire.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+        <a href="https://csstools.io/blog/css-gradient-border" class="blog-card">
+                    <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Gradient Border illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="gb-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7c6fff"></stop>
+                  <stop offset="100%" style="stop-color:#ff6fb0"></stop>
+                </lineargradient>
+              </defs>
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="50" y="40" width="140" height="120" rx="14" fill="url(#gb-g)"></rect>
+              <rect x="54" y="44" width="132" height="112" rx="11" fill="#0d0d1a"></rect>
+              <text x="120" y="107" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="DM Mono,monospace" font-size="10">border-box</text>
+              <rect x="210" y="40" width="140" height="120" rx="14" fill="none" stroke="url(#gb-g)" stroke-width="3"></rect>
+              <text x="280" y="107" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="DM Mono,monospace" font-size="10">border-image</text>
+              <text x="200" y="185" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="DM Mono,monospace" font-size="10">4 methods · supports border-radius</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Tutoriel</span><span class="card-date">2 mai 2025</span></div>
+            <h3>Comment créer une bordure dégradée en CSS (4 méthodes)</h3>
+            <p>Quatre techniques fiables pour les bordures dégradées — border-image, background-clip, pseudo-éléments et mask-composite.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+        <a href="https://csstools.io/blog/text-shadow-vs-drop-shadow" class="blog-card">
+                    <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="Text Shadow vs Drop Shadow illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <text x="100" y="30" text-anchor="middle" fill="rgba(124,111,255,0.5)" font-family="DM Mono,monospace" font-size="9">text-shadow</text>
+              <text x="100" y="82" text-anchor="middle" fill="rgba(124,111,255,0.3)" font-family="Syne,sans-serif" font-size="28" font-weight="800" dx="3" dy="3">Aa</text>
+              <text x="100" y="82" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-size="28" font-weight="800">Aa</text>
+              <line x1="200" y1="15" x2="200" y2="185" stroke="#2a2a3d" stroke-width="1.5"></line>
+              <text x="300" y="30" text-anchor="middle" fill="rgba(255,111,176,0.5)" font-family="DM Mono,monospace" font-size="9">drop-shadow</text>
+              <rect x="252" y="55" width="96" height="55" rx="10" fill="url(#gb-g)" opacity="0.9" filter="drop-shadow(4px 4px 0 rgba(255,111,176,0.5))"></rect>
+              <rect x="252" y="55" width="96" height="55" rx="10" fill="#7c6fff" opacity="0.9"></rect>
+              <text x="300" y="88" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Syne,sans-serif" font-size="13" font-weight="700">SVG</text>
+              <text x="200" y="170" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="DM Mono,monospace" font-size="9">text glyphs vs painted pixels</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Comparatif</span><span class="card-date">1er mai 2025</span></div>
+            <h3>CSS text-shadow ou drop-shadow : quand utiliser chacun</h3>
+            <p>Comprenez les différences entre text-shadow et filter: drop-shadow() à l'aide d'exemples pratiques et de conseils de performance.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+        <a href="https://csstools.io/blog/css-clip-path-guide" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS clip-path guide illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="cpg-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7c6fff"></stop>
+                  <stop offset="100%" style="stop-color:#ff6fb0"></stop>
+                </lineargradient>
+                <clippath id="hex-clip"><polygon points="100,25 175,65 175,145 100,185 25,145 25,65"></polygon></clippath>
+                <clippath id="arrow-clip"><polygon points="210,60 300,60 300,40 380,100 300,160 300,140 210,140"></polygon></clippath>
+              </defs>
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="0" y="0" width="200" height="200" fill="url(#cpg-g)" opacity="0.85" clip-path="url(#hex-clip)"></rect>
+              <polygon points="100,25 175,65 175,145 100,185 25,145 25,65" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"></polygon>
+              <rect x="200" y="0" width="200" height="200" fill="url(#cpg-g)" opacity="0.85" clip-path="url(#arrow-clip)"></rect>
+              <polygon points="210,60 300,60 300,40 380,100 300,160 300,140 210,140" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"></polygon>
+              <text x="100" y="197" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">polygon()</text>
+              <text x="300" y="197" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">arrow shape</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Guide</span> <span class="card-date">7 mai 2026</span>
+            </div>
+            <h3>CSS clip-path : le guide complet</h3>
+            <p>Maîtrisez polygon(), circle(), ellipse() et inset(). Sections hero en angle, formes d'image personnalisées, révélations au défilement et effets de survol.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+        <a href="https://csstools.io/blog/clip-path-animations" class="blog-card">
+                    <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="CSS Clip-Path Animations illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="cp-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7c6fff"></stop>
+                  <stop offset="100%" style="stop-color:#ff6fb0"></stop>
+                </lineargradient>
+                <clippath id="clip1"><polygon points="100,20 180,100 100,180 20,100"></polygon></clippath>
+                <clippath id="clip2"><polygon points="210,20 380,20 380,180 210,180"></polygon></clippath>
+              </defs>
+              <rect width="400" height="200" fill="#0d0d1a"></rect>
+              <rect x="0" y="0" width="200" height="200" fill="url(#cp-g)" opacity="0.8" clip-path="url(#clip1)"></rect>
+              <polygon points="100,20 180,100 100,180 20,100" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"></polygon>
+              <rect x="200" y="0" width="200" height="200" fill="url(#cp-g)" opacity="0.8" clip-path="url(#clip2)"></rect>
+              <polygon points="230,35 370,35 370,165 230,165" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <text x="100" y="192" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">polygon()</text>
+              <text x="300" y="192" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="DM Mono,monospace" font-size="9">inset()</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-category">Tutoriel</span><span class="card-date">28 avril 2025</span></div>
+            <h3>Animations CSS clip-path : effets de révélation et transitions</h3>
+            <p>Apprenez à animer clip-path pour des révélations en cercle, des effets de survol avec morphing de formes et des animations en boucle avec keyframes.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+        
+
+        <!-- Featured Post -->
+        <a href="https://csstools.io/blog/mastering-css-gradients" class="blog-card featured" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 600 300" role="img" aria-label="CSS Gradients illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="fg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7c6fff"></stop>
+                  <stop offset="50%" style="stop-color:#c56fff"></stop>
+                  <stop offset="100%" style="stop-color:#ff6fb0"></stop>
+                </lineargradient>
+              </defs>
+              <rect width="600" height="300" fill="url(#fg1)"></rect>
+              <circle cx="150" cy="100" r="80" fill="rgba(255,255,255,0.08)"></circle>
+              <circle cx="450" cy="200" r="120" fill="rgba(255,255,255,0.06)"></circle>
+              <text x="300" y="155" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Syne,sans-serif" font-size="24" font-weight="800">GRADIENTS</text>
+              <text x="300" y="185" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="DM Mono,monospace" font-size="12">linear | radial | conic</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Tutoriel</span> <span class="card-date">10 avril 2025</span>
+            </div>
+            <h3>Maîtriser les dégradés CSS : guide complet des dégradés linéaires, radiaux et coniques</h3>
+            <p>Les dégradés CSS comptent parmi les outils visuels les plus puissants de la boîte à outils d'un développeur. Apprenez à créer de superbes dégradés à plusieurs arrêts de couleur, comprenez la différence entre les types de dégradés et découvrez des techniques avancées comme les motifs répétés et les effets de texte dégradé.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+
+        <!-- Post 2 -->
+        <a href="https://csstools.io/blog/box-shadow-techniques" class="blog-card" data-category="tutorial">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="Blog post illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#e8e8f0"></rect>
+              <rect x="120" y="50" width="160" height="100" rx="16" fill="#fff" filter="drop-shadow(0 8px 24px rgba(0,0,0,0.18))"></rect>
+              <rect x="130" y="60" width="140" height="80" rx="12" fill="#fff" filter="drop-shadow(0 4px 12px rgba(124,111,255,0.25))"></rect>
+              <rect x="155" y="85" width="90" height="30" rx="6" fill="#7c6fff" opacity="0.15"></rect>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Tutoriel</span> <span class="card-date">28 mars 2025</span>
+            </div>
+            <h3>Techniques avancées de box-shadow pour un design d'interface moderne</h3>
+            <p>Allez au-delà des ombres de base. Apprenez à superposer plusieurs ombres, à créer des effets de profondeur réalistes et à construire de superbes systèmes d'élévation pour vos composants d'interface.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+
+        <!-- Post 3 -->
+        <a href="https://csstools.io/blog/glassmorphism-guide" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="Blog post illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="gg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#1a1a3e"></stop>
+                  <stop offset="100%" style="stop-color:#2d1b4e"></stop>
+                </lineargradient>
+              </defs>
+              <rect width="400" height="200" fill="url(#gg3)"></rect>
+              <circle cx="100" cy="60" r="50" fill="#7c6fff" opacity="0.4"></circle>
+              <circle cx="300" cy="140" r="60" fill="#ff6fb0" opacity="0.3"></circle>
+              <rect x="110" y="50" width="180" height="100" rx="16" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"></rect>
+              <text x="200" y="108" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Syne,sans-serif" font-size="14" font-weight="700">Glass</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Guide</span> <span class="card-date">15 mars 2025</span>
+            </div>
+            <h3>Le guide complet du glassmorphism en CSS</h3>
+            <p>Tout ce qu'il faut savoir sur la tendance de l'interface en verre dépoli. De l'usage de base de backdrop-filter à la compatibilité entre navigateurs et aux questions d'accessibilité.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+
+        <!-- Post 4 -->
+        <a href="https://csstools.io/blog/css-custom-properties" class="blog-card" data-category="tips">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="Blog post illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#0f0f1a"></rect>
+              <text x="40" y="60" fill="#7c6fff" font-family="DM Mono,monospace" font-size="13" opacity="0.9">:root {</text>
+              <text x="60" y="85" fill="#ff6fb0" font-family="DM Mono,monospace" font-size="12" opacity="0.8">--primary: #7c6fff;</text>
+              <text x="60" y="108" fill="#ff6fb0" font-family="DM Mono,monospace" font-size="12" opacity="0.8">--radius: 12px;</text>
+              <text x="60" y="131" fill="#ff6fb0" font-family="DM Mono,monospace" font-size="12" opacity="0.8">--shadow: 0 4px 12px;</text>
+              <text x="40" y="158" fill="#7c6fff" font-family="DM Mono,monospace" font-size="13" opacity="0.9">}</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Trucs et astuces</span> <span class="card-date">5 mars 2025</span>
+            </div>
+            <h3>Propriétés personnalisées CSS : créer des design systems flexibles</h3>
+            <p>Découvrez comment les variables CSS (propriétés personnalisées) peuvent simplifier vos feuilles de style, permettre un thème dynamique et créer des design tokens maintenables pour vos projets.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+
+        <!-- Post 5 -->
+        <a href="https://csstools.io/blog/modern-css-layout" class="blog-card" data-category="guide">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="Blog post illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <rect width="400" height="200" fill="#12121e"></rect>
+              <rect x="30" y="30" width="100" height="140" rx="8" fill="none" stroke="#7c6fff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"></rect>
+              <rect x="145" y="30" width="115" height="65" rx="8" fill="none" stroke="#ff6fb0" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"></rect>
+              <rect x="145" y="105" width="115" height="65" rx="8" fill="none" stroke="#ff6fb0" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"></rect>
+              <rect x="275" y="30" width="95" height="140" rx="8" fill="none" stroke="#c56fff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"></rect>
+              <text x="200" y="195" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-family="DM Mono,monospace" font-size="10">display: grid</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Guide</span> <span class="card-date">22 février 2025</span>
+            </div>
+            <h3>Mise en page CSS moderne : Grid ou Flexbox en 2025</h3>
+            <p>Une comparaison pratique de CSS Grid et Flexbox. Quand utiliser l'un ou l'autre, comment les combiner, et des schémas de mise en page concrets que tout développeur devrait connaître.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+
+        <!-- Post 6 -->
+        <a href="https://csstools.io/blog/css-animation-performance" class="blog-card" data-category="tips">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="Blog post illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="ag6" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#0a0a1a"></stop>
+                  <stop offset="100%" style="stop-color:#1a1a3e"></stop>
+                </lineargradient>
+              </defs>
+              <rect width="400" height="200" fill="url(#ag6)"></rect>
+              <polyline points="30,170 80,130 140,150 200,80 260,100 320,50 380,70" fill="none" stroke="#7c6fff" stroke-width="2.5" opacity="0.8"></polyline>
+              <polyline points="30,170 80,130 140,150 200,80 260,100 320,50 380,70" fill="none" stroke="#ff6fb0" stroke-width="1" stroke-dasharray="4 4" opacity="0.4" transform="translate(0,10)"></polyline>
+              <circle cx="200" cy="80" r="5" fill="#7c6fff"></circle>
+              <circle cx="320" cy="50" r="5" fill="#ff6fb0"></circle>
+              <text x="200" y="35" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="DM Mono,monospace" font-size="11">60fps</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Trucs et astuces</span> <span class="card-date">10 février 2025</span>
+            </div>
+            <h3>Performance des animations CSS : obtenir 60 fps fluides</h3>
+            <p>Pourquoi vos animations CSS saccadent-elles ? Découvrez quelles propriétés animer, comment fonctionne le pipeline de rendu du navigateur et des astuces pratiques pour des transitions parfaitement fluides.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+
+        <!-- Post 7 -->
+        <a href="https://csstools.io/blog/ui-design-trends-2025" class="blog-card" data-category="trends">
+          <div class="card-thumbnail">
+            <svg viewbox="0 0 400 200" role="img" aria-label="Blog post illustration" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="xMidYMid slice">
+              <defs>
+                <lineargradient id="tg7" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#ff6fb0"></stop>
+                  <stop offset="50%" style="stop-color:#c56fff"></stop>
+                  <stop offset="100%" style="stop-color:#6fb1ff"></stop>
+                </lineargradient>
+              </defs>
+              <rect width="400" height="200" fill="url(#tg7)"></rect>
+              <text x="200" y="95" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Syne,sans-serif" font-size="48" font-weight="800">2025</text>
+              <text x="200" y="125" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Syne,sans-serif" font-size="14" font-weight="600">UI DESIGN TRENDS</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Tendances</span> <span class="card-date">28 janvier 2025</span>
+            </div>
+            <h3>Tendances CSS et design d'interface à suivre en 2025</h3>
+            <p>Des animations pilotées par le défilement aux container queries, découvrez les fonctionnalités CSS et les tendances de design qui façonnent le web en 2025, et comment commencer à les utiliser dès aujourd'hui.</p>
+            <span class="card-read-more">Lire l'article</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon" aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon" aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+          <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon" aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+          <li><a href="../css-filter/css-filter.html"><span class="tool-icon" aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+          <li><a href="../clip-path/clip-path.html"><span class="tool-icon" aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="blog.html"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/contact"><span aria-hidden="true">✉</span> Contact</a></li>
+          <li><a href="../terms/terms.html"><span aria-hidden="true">📄</span> Conditions d'utilisation</a></li>
+          <li><a href="../privacy/privacy.html"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/contact">Contact</a> <a href="../terms/terms.html">Conditions d'utilisation</a> <a href="../privacy/privacy.html">Politique de confidentialité</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://csstools.io/blog" }
+    ]
+  }
+  </script>
+
+  <script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

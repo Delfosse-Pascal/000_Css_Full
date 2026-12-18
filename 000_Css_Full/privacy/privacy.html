@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de confidentialité | CSSTools.io</title>
+    <meta name="description" content="Comment CSSTools.io traite vos informations : analyse d'audience, cookies, publicité et vos droits en matière de vie privée.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/privacy">
+  <meta property="og:title" content="Politique de confidentialité | CSSTools.io">
+  <meta property="og:description" content="Comment CSSTools.io traite vos informations : analyse d'audience, cookies, publicité et vos droits en matière de vie privée.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="fonts.css" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28;
+            --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0;
+            --accent: #7c6fff; --accent2: #ff6fb0;
+            --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace;
+        }
+        :root.light {
+            --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2;
+            --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a;
+            --accent: #6c5ce7; --accent2: #e84393;
+        }
+
+        body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+
+        .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+        .skip-link:focus { top: 0; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+        header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+        :root.light header { background: rgba(255,255,255,0.88); }
+        .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        nav { display: flex; gap: 6px; align-items: center; }
+        .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; }
+        .nav-link:hover { color: var(--text); border-color: var(--accent); }
+        .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .badge { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+        .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.2s; flex-shrink: 0; }
+        .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+        .theme-toggle .icon-sun { display: none; }
+        .theme-toggle .icon-moon { display: block; }
+        :root.light .theme-toggle .icon-sun { display: block; }
+        :root.light .theme-toggle .icon-moon { display: none; }
+
+        /* Privacy Content */
+        .privacy-container { max-width: 780px; margin: 0 auto; padding: 60px 32px 80px; }
+        .privacy-container h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+        .last-updated { font-size: 0.78rem; color: var(--muted); margin-bottom: 32px; }
+
+        .highlight-box { background: rgba(124,111,255,0.08); border: 1px solid rgba(124,111,255,0.2); border-radius: 12px; padding: 20px 24px; margin: 0 0 36px; }
+        .highlight-box p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin: 0; }
+        .highlight-box strong { color: var(--text); }
+
+        .privacy-container h2 { font-size: 1.2rem; font-weight: 800; margin: 40px 0 14px; padding-top: 16px; border-top: 1px solid var(--border); }
+        .privacy-container h3 { font-size: 0.95rem; font-weight: 700; margin: 24px 0 10px; color: var(--text); }
+        .privacy-container p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+        .privacy-container strong { color: var(--text); }
+        .privacy-container a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .privacy-container a:hover { color: var(--accent2); }
+        .privacy-container ul, .privacy-container ol { margin: 0 0 16px 24px; }
+        .privacy-container li { font-size: 0.88rem; color: var(--muted); line-height: 1.8; margin-bottom: 6px; }
+        .privacy-container li::marker { color: var(--accent); }
+
+        .rights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+        .right-item { background: var(--surface); border: 1px solid var(--border); padding: 16px 18px; border-radius: 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+        .right-item strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 0.78rem; }
+
+        .do-not-sell { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 16px 24px; text-align: center; border-radius: 10px; margin: 18px 0; font-weight: 700; font-size: 0.85rem; }
+        .do-not-sell a { color: #fff; text-decoration: underline; }
+
+        .contact-info { background: var(--surface); border: 1px solid var(--border); padding: 24px; border-radius: 12px; margin-top: 24px; }
+        .contact-info h3 { margin-top: 0; }
+        .contact-info p { font-size: 0.85rem; }
+
+        /* Footer */
+        footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+        .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+        .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+        .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+        .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+        .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+        .footer-links a:hover { opacity: 1; }
+        .tool-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .icon-gradient { background: linear-gradient(135deg, #7c6fff, #ff6fb0); }
+        .icon-shadow { background: linear-gradient(135deg, #1c1c28, #3a3a5c); border: 1px solid #3a3a5c; }
+        .icon-glass { background: linear-gradient(135deg, rgba(124,111,255,0.25), rgba(255,111,176,0.25)); border: 1px solid rgba(255,255,255,0.15); }
+        .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+        .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+        .footer-legal { display: flex; gap: 16px; }
+        .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; }
+        .footer-legal a:hover { color: var(--text); }
+
+        @media (max-width: 768px) {
+            header { padding: 14px 18px; }
+            nav { gap: 4px; }
+            .nav-link { font-size: 0.65rem; padding: 6px 10px; }
+            .badge { display: none; }
+            .privacy-container { padding: 40px 18px 60px; }
+            .rights-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+        }
+    
+    /* === Privacy Mobile === */
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      .logo { font-size: 1.05rem; }
+      nav { gap: 4px; flex-wrap: wrap; width: 100%; order: 3; }
+      .nav-link { font-size: 0.62rem; padding: 5px 9px; border-radius: 6px; }
+      .badge { display: none; }
+      .header-right { gap: 6px; }
+      .lang-select { font-size: 0.62rem; padding: 5px 6px; }
+      .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; }
+      .privacy-container { padding: 30px 16px 50px; }
+      .privacy-container h1 { font-size: 1.5rem; }
+      .privacy-container h2 { font-size: 1.05rem; margin: 28px 0 12px; }
+      .rights-grid { grid-template-columns: 1fr; }
+      .highlight-box { padding: 16px 18px; }
+      .contact-info { padding: 18px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 480px) {
+      nav { gap: 3px; }
+      .nav-link { font-size: 0.58rem; padding: 4px 7px; }
+    }
+
+  
+    /* Hamburger nav (responsive) */
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+  <meta name="keywords" content="csstools privacy policy, css tools privacy">
+  <!-- Google AdSense -->
+<style id="fr-contraste">
+/* fr-contraste : correctifs de lisibilité (WCAG AA ≥ 4.5:1 texte, ≥ 3:1 grand texte/icônes), thèmes sombre ET clair.
+   Injecté en fin de <head> de chaque tiroir par make_drawers.py. Ne touche aucun texte ni code, seulement des couleurs.
+   Aperçus produits par les outils (#previewBox…) exclus : leurs couleurs sont le résultat de l'outil. */
+
+/* 1. Palette partagée : texte atténué et accent, au plus près des couleurs d'origine */
+:root { --muted: #9191b6 !important; --accent: #9085ff !important; }            /* sombre : 3.6–4.25 -> ≥ 4.6 */
+:root.light, .light { --muted: #636380 !important; --accent: #6153d0 !important; } /* clair : 4.2–4.49 -> ≥ 4.6 */
+
+/* 2. Texte blanc sur fond accent (uni ou dégradé accent -> rose) : accent éclairci trop clair pour un fond, rose d'origine
+      trop clair pour du blanc -> variables redéfinies localement sur ces seuls éléments (fond et texte fixés ensemble) */
+:is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6e63e3 !important; --accent2: #b8507f !important;
+}
+:root.light :is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6153d0 !important; --accent2: #cc3b81 !important;
+}
+:is(button, .copy-btn).copied { color: #ffffff !important; background: #1e8549 !important; }  /* « Copié ! » vert : 2.1 -> 4.7 */
+.lang-badge { color: #ffffff !important; background: linear-gradient(135deg, #c2410c, #b91c1c) !important; }
+
+/* 3. Pictos décoratifs et étiquettes posés sur un dégradé : glyphe blanc + ombre portée (fond dégradé, cf. règle) */
+.tool-icon[class*="icon-"] { box-shadow: inset 0 0 0 40px rgba(0, 0, 0, .4) !important; }  /* voile sous le glyphe */
+.tool-icon[class*="icon-"], .bg-preset { color: #ffffff !important; text-shadow: 0 0 2px rgba(0, 0, 0, .9), 0 1px 3px rgba(0, 0, 0, .7) !important; }
+
+/* 3b. Logo : « Tools » codé en dur à #7070a0 */
+.logo > span, .sb-logo > span { -webkit-text-fill-color: var(--muted) !important; }
+
+/* 4. Pastille de notification et étiquettes posées sur les nuances */
+.ctn-dot { color: #0a0a0f !important; }
+.color-tag { color: #ffffff !important; background-color: rgba(0, 0, 0, .72) !important; }
+
+/* 5. Liens sans style du contenu (bleu par défaut illisible sur fond sombre) */
+:root:not(.light) :is(p, li, td, dd, .faq-a, .faq-body) a:not([class]) { color: #9085ff !important; }
+
+/* 6. Blocs de code en thème clair : couleur pastel prévue pour le sombre -> encre foncée + fond clair explicites */
+:root.light :is(pre, .code-block):not(#previewBox *) { color: #2f2c6e !important; background-color: #f2f2f7 !important; }
+
+/* 7. Libellés posés sur l'aperçu sombre (ce ne sont pas des résultats) */
+.preview-label, .preview-state-label { color: rgba(255, 255, 255, .78) !important; }
+
+/* 8. Accueil : couleurs des cartes d'outils, version foncée en thème clair, éclaircie pour l'indigo en sombre */
+.tc-indigo { --tc-accent: #818cf8 !important; }
+:root.light .tc-cyan { --tc-accent: #0e7490 !important; }
+:root.light .tc-green { --tc-accent: #15803d !important; }
+:root.light .tc-amber { --tc-accent: #b45309 !important; }
+:root.light .tc-teal { --tc-accent: #0f766e !important; }
+:root.light .tc-sky { --tc-accent: #0369a1 !important; }
+:root.light .tc-lime { --tc-accent: #4d7c0f !important; }
+:root.light .tc-orange { --tc-accent: #c2410c !important; }
+:root.light .tc-indigo { --tc-accent: #4f46e5 !important; }
+:root.light .tc-purple { --tc-accent: #6153d0 !important; }
+
+/* 9. Tableau « animations » : couleurs en ligne prévues pour le sombre */
+:root.light td[style*="#2ecc71"] { color: #1e7b45 !important; }
+:root.light td[style*="#f7c948"] { color: #8a6100 !important; }
+:root.light td[style*="#e74c3c"] { color: #b52a1c !important; }
+
+/* 10. Pictogrammes de couleur de la barre latérale (la couleur EST l'information) : contour pour rester visibles (≥ 3:1) */
+:root:not(.light) .sb-icon { -webkit-text-stroke: 1px rgba(255, 255, 255, .6); }
+:root.light .sb-icon { -webkit-text-stroke: 1px rgba(0, 0, 0, .5); }
+
+/* 11. Blog : sélecteur de langue du menu latéral sans style (bleu lien par défaut) */
+#navSidebar div:not(.lang-switcher) > a.lang-opt { color: #9191b6 !important; }
+#navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #f0f0ff !important; font-weight: 700; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt { color: #636380 !important; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #1a1a2e !important; }
+</style>
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="../../index.html" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="../shades-of-blue/shades-of-blue.html" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="../shades-of-green/shades-of-green.html" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="../shades-of-red/shades-of-red.html" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="../shades-of-purple/shades-of-purple.html" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="../shades-of-yellow/shades-of-yellow.html" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="../shades-of-pink/shades-of-pink.html" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="../shades-of-orange/shades-of-orange.html" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="../shades-of-gray/shades-of-gray.html" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="../shades-of-brown/shades-of-brown.html" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="../shades-of-black/shades-of-black.html" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="../blog/blog.html" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="privacy.html" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="../../index.html" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    
+
+    <main id="main-content">
+        <div class="privacy-container">
+<h1>Politique de confidentialité</h1>
+<p class="last-updated">Dernière mise à jour : 18 octobre 2026</p>
+
+<p>Cette politique de confidentialité explique quelles informations sont collectées lorsque vous visitez <strong>CSSTools.io</strong> (<a href="../../index.html">csstools.io</a>), comment elles sont utilisées et quels choix s'offrent à vous. CSSTools.io est une collection gratuite de générateurs, validateurs, minificateurs et convertisseurs CSS, d'une collection de dégradés, de références de nuances de couleurs et de guides CSS, disponible en anglais, en espagnol, en portugais et en chinois.</p>
+
+<h2>1. Qui nous sommes</h2>
+<p>CSSTools.io («  nous  », «  notre  ») est exploité par un particulier, et non par une société immatriculée. Nous sommes le responsable du traitement des données personnelles décrites dans cette politique. Vous pouvez nous contacter à tout moment à l'adresse <a href="/cdn-cgi/l/email-protection#e494968d9285879da4879797908b8b8897ca8d8b"><span class="__cf_email__" data-cfemail="0f7f7d66796e6c764f6c7c7c7b6060637c216660">[email&#160;protected]</span></a>.</p>
+
+<h2>2. Version courte</h2>
+<ul>
+<li>Vous pouvez utiliser l'ensemble du site web sans créer de compte ni nous communiquer votre nom ou votre adresse e-mail.</li>
+<li>Chaque outil s'exécute entièrement dans votre navigateur web. Le code et les valeurs que vous saisissez sont traités sur votre appareil et ne sont pas envoyés à nos serveurs.</li>
+<li>Nous utilisons Google Analytics pour comprendre comment le site web est utilisé.</li>
+<li>Nous affichons, ou pouvons afficher, des publicités de partenaires tiers tels que Google, qui peuvent utiliser des cookies.</li>
+<li>Les visiteurs de l'Espace économique européen, du Royaume-Uni et de la Suisse sont invités à donner leur consentement avant l'utilisation de cookies qui ne sont pas strictement nécessaires.</li>
+</ul>
+
+<h2>3. Informations que nous collectons</h2>
+<h3>Informations que vous saisissez dans nos outils</h3>
+<p>Chaque outil s'exécute entièrement dans votre navigateur web. Le code et les valeurs que vous saisissez sont traités sur votre appareil et ne sont pas envoyés à nos serveurs. Cela inclut le code, les couleurs et les réglages que vous saisissez dans nos outils.</p>
+<h3>Informations collectées automatiquement</h3>
+<p>Comme la plupart des sites web, lorsque vous visitez CSSTools.io, certaines informations sont collectées automatiquement par nos prestataires de services :</p>
+<ul>
+<li><strong>Données d'utilisation (Google Analytics) :</strong> pages que vous visitez, durée de votre visite, provenance (par exemple depuis un moteur de recherche) et informations générales sur l'appareil telles que le type de navigateur, le système d'exploitation, la taille d'écran et la localisation approximative (pays ou ville). Google Analytics 4 n'enregistre ni ne stocke les adresses IP complètes.</li>
+<li><strong>Données techniques et de sécurité (Cloudflare) :</strong> notre site web est diffusé et protégé par Cloudflare, qui traite votre adresse IP et les détails de vos requêtes afin de délivrer les pages rapidement et de bloquer le trafic abusif.</li>
+<li><strong>Données publicitaires :</strong> si des publicités sont affichées, nos partenaires publicitaires peuvent collecter des informations telles que votre adresse IP, des identifiants d'appareil, des informations sur le navigateur et les pages consultées, comme décrit à la section 5.</li>
+</ul>
+<h3>Informations que vous nous envoyez</h3>
+<p>Si vous nous envoyez un e-mail, nous recevons votre adresse e-mail et le contenu de votre message. Nous l'utilisons uniquement pour vous répondre.</p>
+
+<h2>4. Cookies et technologies similaires</h2>
+<p>Les cookies sont de petits fichiers texte stockés sur votre appareil. Nous et nos partenaires les utilisons aux fins suivantes :</p>
+<ul>
+<li><strong>Strictement nécessaires :</strong> cookies de sécurité et de performance déposés par Cloudflare (par exemple pour distinguer les visiteurs réels des robots).</li>
+<li><strong>Analytique :</strong> cookies Google Analytics (tels que <code>_ga</code> et <code>_ga_*</code>) qui nous aident à comprendre comment les visiteurs utilisent le site web.</li>
+<li><strong>Publicité :</strong> cookies déposés par nos partenaires publicitaires pour afficher des annonces, limiter la fréquence d'affichage d'une même annonce, mesurer les performances publicitaires et, avec votre consentement lorsque la loi l'exige, afficher des annonces personnalisées.</li>
+</ul>
+<p>Nous stockons également une petite quantité d'informations directement dans votre navigateur (stockage local). Elles ne quittent jamais votre appareil et nous ne pouvons pas les voir :</p><ul><li><strong>Préférence de thème :</strong> mémorise si vous avez choisi le thème clair ou sombre.</li></ul><p>Vous pouvez la supprimer à tout moment en effaçant les données du site dans votre navigateur.</p>
+<p>Vous pouvez bloquer ou supprimer les cookies dans les paramètres de votre navigateur. La plupart des fonctions du site continueront de marcher, mais certaines, comme la mémorisation des préférences, pourraient ne plus fonctionner.</p>
+
+<h2>5. Publicité</h2>
+<p>Pour que CSSTools.io reste gratuit, nous affichons, ou pouvons afficher, des publicités diffusées par des partenaires publicitaires tiers, tels que Google. Nos partenaires peuvent utiliser des cookies, des pixels espions (web beacons) et des technologies similaires pour collecter des informations sur vos visites de ce site et d'autres sites afin de proposer des publicités susceptibles de vous intéresser.</p>
+<ul>
+<li>Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des publicités en fonction de vos visites précédentes sur ce site ou sur d'autres sites.</li>
+<li>L'utilisation de cookies publicitaires par Google lui permet, ainsi qu'à ses partenaires, de vous diffuser des annonces en fonction de vos visites sur ce site et/ou sur d'autres sites Internet.</li>
+<li>Vous pouvez découvrir comment Google utilise les informations provenant des sites qui utilisent ses services sur <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
+</ul>
+<h3>Comment se désinscrire des annonces personnalisées</h3>
+<ul>
+<li>Google : <a href="https://myadcenter.google.com/" rel="noopener">Mon Centre d'annonces</a> (paramètres des annonces de Google).</li>
+<li>Autres entreprises participantes (États-Unis) : <a href="https://optout.aboutads.info/" rel="noopener">optout.aboutads.info</a>.</li>
+<li>Autres entreprises participantes (Europe) : <a href="https://www.youronlinechoices.eu/" rel="noopener">youronlinechoices.eu</a>.</li>
+</ul>
+<p>Si vous vous désinscrivez, vous verrez toujours des annonces, mais elles seront moins pertinentes pour vous. Nous ne contrôlons pas les cookies utilisés par les annonceurs ; veuillez consulter leurs politiques de confidentialité pour plus de détails. Nous indiquerons dans cette section les partenaires publicitaires spécifiques avec lesquels nous travaillons.</p>
+
+<h2>6. Comment nous utilisons les informations</h2>
+<ul>
+<li>Fournir, maintenir et sécuriser le site web.</li>
+<li>Comprendre quelles pages et quels outils sont utiles afin de les améliorer.</li>
+<li>Afficher des publicités qui permettent de garder le site gratuit.</li>
+<li>Répondre aux messages que vous nous envoyez.</li>
+</ul>
+<p>Nous ne vendons pas vos informations personnelles contre de l'argent, et nous ne demandons jamais d'informations sensibles telles que des mots de passe ou des données de paiement.</p>
+
+<h2>7. Bases juridiques (EEE, Royaume-Uni et Suisse)</h2>
+<p>Lorsque des lois de protection des données comme le RGPD s'appliquent, nous nous appuyons sur : <strong>votre consentement</strong> pour les cookies d'analyse et de publicité (que vous pouvez retirer à tout moment via le lien des paramètres des cookies sur notre site ou via votre navigateur) ; <strong>nos intérêts légitimes</strong> à exploiter un site sécurisé et fiable (par exemple le traitement de sécurité de Cloudflare) ; et <strong>votre demande</strong> lorsque nous répondons à vos messages.</p>
+
+<h2>8. Avec qui nous partageons les informations</h2>
+<p>Nous ne partageons des informations qu'avec les prestataires de services qui nous aident à exploiter le site web :</p>
+<ul>
+<li><strong>Cloudflare, Inc.</strong> : hébergement, diffusion de contenu et sécurité.</li>
+<li><strong>Google LLC</strong> : Google Analytics et, lorsque des publicités sont affichées, publicité.</li>
+<li><strong>Autres partenaires publicitaires</strong> : comme décrit à la section 5.</li>
+</ul>
+<p>Nous pouvons également divulguer des informations si la loi l'exige ou pour protéger les droits et la sécurité de nos utilisateurs ou du site web.</p>
+
+<h2>9. Transferts internationaux</h2>
+<p>Nos prestataires de services peuvent traiter les informations dans des pays autres que le vôtre, notamment les États-Unis. Lorsque la loi l'exige, ces transferts sont encadrés par des garanties appropriées, telles que les clauses contractuelles types de la Commission européenne.</p>
+
+<h2>10. Durée de conservation des informations</h2>
+<ul>
+<li>Les données Google Analytics sont conservées jusqu'à 14 mois, puis supprimées automatiquement.</li>
+<li>Les journaux de sécurité et de requêtes de Cloudflare ne sont conservés que pendant de courtes périodes, comme décrit dans les politiques de Cloudflare.</li>
+<li>Les e-mails que vous nous envoyez ne sont conservés que le temps nécessaire au traitement de votre demande.</li>
+<li>Les informations stockées dans votre navigateur y restent jusqu'à ce que vous les supprimiez.</li>
+</ul>
+
+<h2>11. Vos droits</h2>
+<p>Selon votre lieu de résidence, vous pouvez avoir le droit d'accéder à vos données personnelles, de les rectifier ou de les supprimer, de vous opposer à leur utilisation ou de la limiter, à la portabilité des données, et de retirer votre consentement à tout moment. Pour exercer ces droits, écrivez à <a href="/cdn-cgi/l/email-protection#acdcdec5dacdcfd5eccfdfdfd8c3c3c0df82c5c3"><span class="__cf_email__" data-cfemail="0373716a7562607a43607070776c6c6f702d6a6c">[email&#160;protected]</span></a>. Nous répondrons dans un délai de 30 jours. Si vous vous trouvez dans l'EEE, au Royaume-Uni ou en Suisse, vous pouvez également déposer une réclamation auprès de votre autorité locale de protection des données.</p>
+<h3>Résidents de Californie</h3>
+<p>En vertu du droit californien (CCPA/CPRA), vous avez le droit de savoir quelles informations personnelles sont collectées, d'en demander la suppression, de les corriger et de refuser le « partage » d'informations personnelles à des fins de publicité comportementale inter-contextes. Vous pouvez refuser la publicité personnalisée via les liens de la section 5 ou en nous écrivant par e-mail. Nous ne vous traiterons pas de manière discriminatoire pour avoir exercé ces droits.</p>
+
+<h2>12. Protection de la vie privée des enfants</h2>
+<p>CSSTools.io est un site grand public qui ne s'adresse pas aux enfants de moins de 13 ans (ou de moins de 16 ans dans l'EEE et au Royaume-Uni). Nous ne collectons pas sciemment de données personnelles concernant des enfants. Si vous pensez qu'un enfant nous a transmis des données personnelles, veuillez nous contacter et nous les supprimerons.</p>
+
+<h2>13. Sécurité</h2>
+<p>Le site web est servi uniquement via des connexions HTTPS chiffrées et protégé par Cloudflare. Comme nos outils s'exécutent dans votre navigateur, les informations que vous y saisissez ne nous sont pas transmises. Aucune méthode de transmission sur Internet n'est totalement sûre, mais nous prenons des mesures raisonnables pour protéger les informations.</p>
+
+<h2>14. Modifications de la présente politique</h2>
+<p>Nous pouvons modifier cette politique de temps à autre, par exemple lorsque nous ajoutons de nouvelles fonctionnalités ou de nouveaux partenaires publicitaires. La date de « Dernière mise à jour » en haut indique la date de la dernière modification. Les changements importants seront mis en évidence sur cette page.</p>
+
+<h2>15. Contact</h2>
+<p>Des questions sur cette politique ou sur vos informations ? Écrivez-nous à <a href="/cdn-cgi/l/email-protection#8bfbf9e2fdeae8f2cbe8f8f8ffe4e4e7f8a5e2e4"><span class="__cf_email__" data-cfemail="29595b405f484a50694a5a5a5d4646455a074046">[email&#160;protected]</span></a>.</p>
+</div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="f-logo">CSSTools.io</div>
+                <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p>
+            </div>
+            <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon" aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon" aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+          <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon" aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+          <li><a href="../css-filter/css-filter.html"><span class="tool-icon" aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+          <li><a href="../clip-path/clip-path.html"><span class="tool-icon" aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="../blog/blog.html"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/contact"><span aria-hidden="true">✉</span> Contact</a></li>
+          <li><a href="../terms/terms.html"><span aria-hidden="true">📄</span> Conditions d'utilisation</a></li>
+          <li><a href="privacy.html"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+        </ul>
+      </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+            <div class="footer-legal">
+                <a href="privacy.html">Politique de confidentialité</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+            </div>
+        </div>
+    </footer>
+
+    
+
+  <script data-cfasync="false" src="email-decode.min.js"></script><script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

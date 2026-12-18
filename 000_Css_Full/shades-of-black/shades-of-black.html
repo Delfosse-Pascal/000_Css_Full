@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codes hexadécimaux du noir : 38+ nuances de noir (#000000, Jet, Onyx)</title>
+<meta name="description" content="Pas seulement #000000 — plus de 38 quasi-noirs comme jet, onyx, eerie black, licorice et rich black, avec leurs codes hexadécimaux et RVB. Un clic copie n'importe quelle nuance, idéal pour les interfaces en thème sombre.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="shades-of-black.html">
+  <link rel="alternate" hreflang="x-default" href="shades-of-black.html">
+  <link rel="alternate" hreflang="en" href="shades-of-black.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/shades-of-black">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/shades-of-black">
+  <meta name="twitter:image" content="https://csstools.io/og/shades-of-black.png">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:width" content="1600">
+<meta property="og:title" content="Codes hexadécimaux du noir : 38+ nuances de noir (#000000, Jet, Onyx)">
+<meta property="og:description" content="Pas seulement #000000 — plus de 38 quasi-noirs comme jet, onyx, eerie black, licorice et rich black, avec leurs codes hexadécimaux et RVB. Un clic copie n'importe quelle nuance, idéal pour les interfaces en thème sombre.">
+<meta property="og:url" content="https://csstools.io/shades-of-black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CSSTools.io">
+<meta property="og:image" content="https://csstools.io/og/shades-of-black.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="fonts.css" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the hex code for black?","acceptedAnswer":{"@type":"Answer","text":"Pure black is #000000 (RGB 0, 0, 0), the CSS named color black. It can also be written as the shorthand #000."}},{"@type":"Question","name":"What is the best black for dark mode?","acceptedAnswer":{"@type":"Answer","text":"Most dark themes avoid pure #000000 for backgrounds. Google's Material Design recommends #121212, and popular alternatives are eerie black #1B1B1B, Tailwind #0F172A (slate-900) and #18181B (zinc-900). Use light gray text such as #E5E5E5 instead of pure white to reduce glare."}},{"@type":"Question","name":"What is rich black?","acceptedAnswer":{"@type":"Answer","text":"Rich black is a print term for black ink mixed with other inks so it looks deeper than plain black. On screens it is usually shown as a very dark blue-black, such as #010B13 (FOGRA29) or #010203 (FOGRA39)."}},{"@type":"Question","name":"What are the different shades of black called?","acceptedAnswer":{"@type":"Answer","text":"Named near-blacks include jet, onyx, eerie black, raisin black, licorice, smoky black, night, vampire black, Charleston green, black olive, black bean, gunmetal and charcoal."}},{"@type":"Question","name":"How do I use black in CSS?","acceptedAnswer":{"@type":"Answer","text":"Use color: #000; or color: black; for solid black, and RGB with an alpha value for shadows and overlays: background: rgba(0, 0, 0, 0.5);. For a softer text color, try #1B1B1B or #111827."}}]}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--font:"Syne",sans-serif;--mono:"DM Mono",monospace;--sb-w:240px}
+:root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+:root.light header{background:rgba(255,255,255,.88)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;display:flex;flex-direction:column;transition:padding-left .28s cubic-bezier(.4,0,.2,1)}
+body.sb-open{padding-left:var(--sb-w)}
+header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+.logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+.theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;margin-left:8px;transition:all .2s}
+.theme-toggle:hover{border-color:var(--accent)}
+.icon-sun{display:none}
+:root.light .icon-sun{display:block}
+:root.light .icon-moon{display:none}
+#navSidebar{position:fixed;top:0;left:0;height:100vh;width:var(--sb-w);background:var(--surface);border-right:1px solid var(--border);z-index:200;display:flex;flex-direction:column;transform:translateX(calc(-1 * var(--sb-w)));transition:transform .28s cubic-bezier(.4,0,.2,1);overflow:hidden}
+body.sb-open #navSidebar{transform:translateX(0)}
+#sbTab{position:fixed;top:16px;right:16px;z-index:201;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);cursor:pointer;width:44px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:all .15s}
+#sbTab:hover{background:var(--surface);border-color:var(--accent)}
+#sbTab .hb{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s,width .25s}
+body.sb-open #sbTab .hb:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.sb-open #sbTab .hb:nth-child(2){opacity:0;width:0}
+body.sb-open #sbTab .hb:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.sb-head{display:flex;align-items:center;padding:16px;border-bottom:1px solid var(--border);min-height:58px;flex-shrink:0}
+.sb-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;white-space:nowrap}
+.sb-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+.sb-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+.sb-body::-webkit-scrollbar{width:3px}
+.sb-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.sb-section-label{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 16px 4px}
+.sb-link{display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:600;font-family:var(--font);transition:all .15s;white-space:nowrap;border-left:2px solid transparent}
+.sb-link:hover{color:var(--text);background:var(--surface2)}
+.sb-link.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-left-color:var(--accent)}
+.sb-icon{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;border-radius:5px;background:var(--surface2)}
+.sb-footer{border-top:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.sb-footer-label{font-size:.68rem;color:var(--muted);font-weight:600}
+.sb-theme-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+.sb-theme-btn .icon-sun{display:none}
+.sb-theme-btn .icon-moon{display:inline}
+:root.light .sb-theme-btn .icon-sun{display:inline}
+:root.light .sb-theme-btn .icon-moon{display:none}
+#sbOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199}
+#sbOverlay.visible{display:block}
+#sbTopBar{display:none;position:sticky;top:0;z-index:210;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px;height:52px;align-items:center;justify-content:space-between}
+:root.light #sbTopBar{background:rgba(255,255,255,.92)}
+.sbtb-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.sbtb-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+.sbtb-right{display:flex;gap:8px;align-items:center}
+.sb-open-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;transition:all .2s;padding:0}
+.sb-open-btn span{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+main{flex:1;max-width:1200px;margin:0 auto;padding:40px 24px 80px;width:100%}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb span{opacity:.4}
+.hero{margin-bottom:48px}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.03em;margin-bottom:16px;line-height:1.1}
+.hero-accent{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-intro{font-size:1.05rem;line-height:1.7;color:var(--muted);max-width:720px;margin-bottom:24px}
+.hero-intro code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.88em;color:var(--accent)}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-size:1.8rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.filter-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.filter-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.72rem;font-weight:700;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .15s;letter-spacing:.04em}
+.filter-btn:hover{border-color:var(--accent);color:var(--text)}
+.filter-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+.color-count{font-size:.72rem;color:var(--muted);margin-left:auto}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:60px}
+.color-card{border-radius:12px;overflow:hidden;cursor:pointer;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s,box-shadow .15s}
+.color-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 24px rgba(124,111,255,.2)}
+.color-swatch{height:90px;display:flex;align-items:flex-end;justify-content:space-between;padding:8px 10px}
+.copy-hint{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity .15s}
+.color-card:hover .copy-hint{opacity:.8}
+.color-tag{font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);padding:3px 6px;border-radius:4px;color:#fff}
+.color-info{padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.color-name{font-size:.78rem;font-weight:700;color:var(--text);line-height:1.2}
+.color-hex{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.color-card.copied{border-color:#22c55e!important}
+.color-card.copied .color-hex::after{content:" ✓ Copied!";color:#22c55e}
+.section{margin-bottom:56px}
+.section-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.section-body{font-size:.95rem;line-height:1.75;color:var(--muted);max-width:800px}
+.section-body p+p{margin-top:12px}
+.section-body code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.88em;color:var(--accent)}
+.code-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;font-family:var(--mono);font-size:.8rem;color:#a8b8ff;overflow-x:auto;margin-top:20px;line-height:1.7;white-space:pre}
+.color-table-wrap{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{text-align:left;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid rgba(42,42,61,.5);vertical-align:middle}
+tr:hover td{background:var(--surface2)}
+.td-swatch{width:40px;height:28px;border-radius:6px;display:inline-block;cursor:pointer;vertical-align:middle}
+.td-hex{font-family:var(--mono);color:var(--accent);cursor:pointer}
+.td-hex:hover{text-decoration:underline}
+.td-rgb{font-family:var(--mono);color:var(--muted);font-size:.75rem}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.faq-item{border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
+.faq-q{font-weight:700;font-size:.9rem;padding:16px 20px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q::after{content:"+";font-size:1.2rem;font-weight:400;color:var(--muted);transition:transform .2s}
+details[open] .faq-q::after{transform:rotate(45deg)}
+.faq-a{padding:0 20px 16px;font-size:.88rem;line-height:1.7;color:var(--muted)}
+.faq-a code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.88em;color:var(--accent)}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:20px}
+.related-card{text-decoration:none;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s}
+.related-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.related-strip{display:flex;height:56px}
+.related-label{padding:10px 14px;font-size:.82rem;font-weight:700;color:var(--text)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#22c55e;color:#fff;padding:10px 22px;border-radius:30px;font-weight:700;font-size:.85rem;z-index:500;transition:transform .3s,opacity .3s;opacity:0;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media(max-width:768px){
+  body,body.sb-open{padding-left:0!important}
+  #sbTopBar{display:flex}
+  #sbTab{display:none}
+  #navSidebar{width:var(--sb-w)!important;transform:translateX(calc(-1 * var(--sb-w)))!important}
+  body.sb-open #navSidebar{transform:translateX(0)!important}
+  main{padding:24px 16px 60px}
+  .color-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .hero h1{font-size:2rem}
+}
+</style>
+  <!-- Google AdSense -->
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+<style id="fr-contraste">
+/* fr-contraste : correctifs de lisibilité (WCAG AA ≥ 4.5:1 texte, ≥ 3:1 grand texte/icônes), thèmes sombre ET clair.
+   Injecté en fin de <head> de chaque tiroir par make_drawers.py. Ne touche aucun texte ni code, seulement des couleurs.
+   Aperçus produits par les outils (#previewBox…) exclus : leurs couleurs sont le résultat de l'outil. */
+
+/* 1. Palette partagée : texte atténué et accent, au plus près des couleurs d'origine */
+:root { --muted: #9191b6 !important; --accent: #9085ff !important; }            /* sombre : 3.6–4.25 -> ≥ 4.6 */
+:root.light, .light { --muted: #636380 !important; --accent: #6153d0 !important; } /* clair : 4.2–4.49 -> ≥ 4.6 */
+
+/* 2. Texte blanc sur fond accent (uni ou dégradé accent -> rose) : accent éclairci trop clair pour un fond, rose d'origine
+      trop clair pour du blanc -> variables redéfinies localement sur ces seuls éléments (fond et texte fixés ensemble) */
+:is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6e63e3 !important; --accent2: #b8507f !important;
+}
+:root.light :is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6153d0 !important; --accent2: #cc3b81 !important;
+}
+:is(button, .copy-btn).copied { color: #ffffff !important; background: #1e8549 !important; }  /* « Copié ! » vert : 2.1 -> 4.7 */
+.lang-badge { color: #ffffff !important; background: linear-gradient(135deg, #c2410c, #b91c1c) !important; }
+
+/* 3. Pictos décoratifs et étiquettes posés sur un dégradé : glyphe blanc + ombre portée (fond dégradé, cf. règle) */
+.tool-icon[class*="icon-"] { box-shadow: inset 0 0 0 40px rgba(0, 0, 0, .4) !important; }  /* voile sous le glyphe */
+.tool-icon[class*="icon-"], .bg-preset { color: #ffffff !important; text-shadow: 0 0 2px rgba(0, 0, 0, .9), 0 1px 3px rgba(0, 0, 0, .7) !important; }
+
+/* 3b. Logo : « Tools » codé en dur à #7070a0 */
+.logo > span, .sb-logo > span { -webkit-text-fill-color: var(--muted) !important; }
+
+/* 4. Pastille de notification et étiquettes posées sur les nuances */
+.ctn-dot { color: #0a0a0f !important; }
+.color-tag { color: #ffffff !important; background-color: rgba(0, 0, 0, .72) !important; }
+
+/* 5. Liens sans style du contenu (bleu par défaut illisible sur fond sombre) */
+:root:not(.light) :is(p, li, td, dd, .faq-a, .faq-body) a:not([class]) { color: #9085ff !important; }
+
+/* 6. Blocs de code en thème clair : couleur pastel prévue pour le sombre -> encre foncée + fond clair explicites */
+:root.light :is(pre, .code-block):not(#previewBox *) { color: #2f2c6e !important; background-color: #f2f2f7 !important; }
+
+/* 7. Libellés posés sur l'aperçu sombre (ce ne sont pas des résultats) */
+.preview-label, .preview-state-label { color: rgba(255, 255, 255, .78) !important; }
+
+/* 8. Accueil : couleurs des cartes d'outils, version foncée en thème clair, éclaircie pour l'indigo en sombre */
+.tc-indigo { --tc-accent: #818cf8 !important; }
+:root.light .tc-cyan { --tc-accent: #0e7490 !important; }
+:root.light .tc-green { --tc-accent: #15803d !important; }
+:root.light .tc-amber { --tc-accent: #b45309 !important; }
+:root.light .tc-teal { --tc-accent: #0f766e !important; }
+:root.light .tc-sky { --tc-accent: #0369a1 !important; }
+:root.light .tc-lime { --tc-accent: #4d7c0f !important; }
+:root.light .tc-orange { --tc-accent: #c2410c !important; }
+:root.light .tc-indigo { --tc-accent: #4f46e5 !important; }
+:root.light .tc-purple { --tc-accent: #6153d0 !important; }
+
+/* 9. Tableau « animations » : couleurs en ligne prévues pour le sombre */
+:root.light td[style*="#2ecc71"] { color: #1e7b45 !important; }
+:root.light td[style*="#f7c948"] { color: #8a6100 !important; }
+:root.light td[style*="#e74c3c"] { color: #b52a1c !important; }
+
+/* 10. Pictogrammes de couleur de la barre latérale (la couleur EST l'information) : contour pour rester visibles (≥ 3:1) */
+:root:not(.light) .sb-icon { -webkit-text-stroke: 1px rgba(255, 255, 255, .6); }
+:root.light .sb-icon { -webkit-text-stroke: 1px rgba(0, 0, 0, .5); }
+
+/* 11. Blog : sélecteur de langue du menu latéral sans style (bleu lien par défaut) */
+#navSidebar div:not(.lang-switcher) > a.lang-opt { color: #9191b6 !important; }
+#navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #f0f0ff !important; font-weight: 700; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt { color: #636380 !important; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #1a1a2e !important; }
+</style>
+</head>
+<body>
+<header>
+  <a href="../../index.html" class="logo">CSS<span>Tools</span>.io</a>
+  <button class="theme-toggle" id="themeBtn" aria-label="Changer de thème"><span class="icon-moon">&#127769;</span><span class="icon-sun">&#9728;</span></button>
+</header>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="../../index.html" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="shades-of-black.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/shades-of-black" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/shades-of-black" class="lang-opt">PT</a>
+  </div>
+    <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link"><span class="sb-icon">&#9670;</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link"><span class="sb-icon">&#9637;</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link"><span class="sb-icon">&#10022;</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link"><span class="sb-icon">&#9635;</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link"><span class="sb-icon">&#9681;</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link"><span class="sb-icon">&#9723;</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link"><span class="sb-icon">&#9680;</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link"><span class="sb-icon">&#11041;</span><span>Clip Path</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Couleurs</div>
+      <a href="../color-palette/color-palette.html" class="sb-link"><span class="sb-icon">&#127912;</span><span>Palette de couleurs</span></a>
+      <a href="../shades-of-blue/shades-of-blue.html" class="sb-link"><span class="sb-icon" style="color:#4169E1">&#9632;</span><span>Nuances de bleu</span></a>
+      <a href="../shades-of-green/shades-of-green.html" class="sb-link"><span class="sb-icon" style="color:#228B22">&#9632;</span><span>Nuances de vert</span></a>
+      <a href="../shades-of-red/shades-of-red.html" class="sb-link"><span class="sb-icon" style="color:#DC143C">&#9632;</span><span>Nuances de rouge</span></a>
+      <a href="../shades-of-purple/shades-of-purple.html" class="sb-link"><span class="sb-icon" style="color:#800080">&#9632;</span><span>Nuances de violet</span></a>
+      <a href="../shades-of-yellow/shades-of-yellow.html" class="sb-link"><span class="sb-icon" style="color:#FFD700">&#9632;</span><span>Nuances de jaune</span></a>
+      <a href="../shades-of-pink/shades-of-pink.html" class="sb-link"><span class="sb-icon" style="color:#FF69B4">&#9632;</span><span>Nuances de rose</span></a>
+      <a href="../shades-of-orange/shades-of-orange.html" class="sb-link"><span class="sb-icon" style="color:#FF8C00">&#9632;</span><span>Nuances d'orange</span></a>
+      <a href="../shades-of-gray/shades-of-gray.html" class="sb-link"><span class="sb-icon" style="color:#808080">&#9632;</span><span>Nuances de gris</span></a>
+      <a href="../shades-of-brown/shades-of-brown.html" class="sb-link"><span class="sb-icon" style="color:#8B4513">&#9632;</span><span>Nuances de marron</span></a>
+      <a href="shades-of-black.html" class="sb-link"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">&#9632;</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link"><span class="sb-icon">&#8596;</span><span>SCSS vers CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link"><span class="sb-icon">&#8644;</span><span>Convertisseur Tailwind</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link"><span class="sb-icon">&#10003;</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link"><span class="sb-icon">&#8835;</span><span>Minificateur CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link"><span class="sb-icon">&#127912;</span><span>Dégradés</span></a>
+      <a href="../blog/blog.html" class="sb-link"><span class="sb-icon">&#128221;</span><span>Blog</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">&#127769;</span><span class="icon-sun">&#9728;</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="../../index.html" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+<div id="sbOverlay" onclick="sbClose()"></div>
+<main>
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="../../index.html">Accueil</a><span>&#8250;</span> <a href="../color-palette/color-palette.html">Nuances de couleur</a><span>&#8250;</span> <span>Nuances de noir</span>
+  </nav>
+  <div class="hero">
+    <h1><span class="hero-accent">Nuances de noir</span><br>avec codes hexadécimaux</h1>
+    <p class="hero-intro"><strong>Code hexadécimal du noir :</strong> <code>#000000</code> (CSS <em>black</em>) · Eerie black : <code>#1B1B1B</code> · Jet : <code>#343434</code> · Rich black : <code>#010B13</code></p>
+    <p class="hero-intro">Le noir pur <code>#000000</code> est la valeur la plus sombre qu'un écran puisse afficher, mais la plupart des interfaces modernes l'évitent pour les grandes surfaces, car il crée un contraste dur avec le texte blanc et provoque des traînées sur les écrans OLED au défilement. Les designers choisissent généralement un quasi-noir : des neutres comme eerie black <code>#1B1B1B</code>, des froids avec une pointe de bleu ou de vert, ou des chauds avec une pointe de brun. Cette page rassemble les nuances de noir nommées et les quasi-noirs utilisés dans les thèmes sombres populaires.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">38+</span><span class="stat-label">Nuances de couleur</span></div>
+      <div class="stat"><span class="stat-num">1 clic</span><span class="stat-label">Copier le code hex</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Catégories de filtres</span></div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="filter-bar">
+      <span class="filter-label">Filtre</span>
+      <button class="filter-btn active" onclick="filterColors('all',this)">Tout</button>
+      <button class="filter-btn" onclick="filterColors('HTML',this)">Noms HTML</button>
+      <button class="filter-btn" onclick="filterColors('Brand',this)">Couleurs de marque</button>
+      <button class="filter-btn" onclick="filterColors('Tailwind',this)">Tailwind CSS</button>
+      <span class="color-count" id="colorCount">38 couleurs</span>
+    </div>
+    <h2 class="section-title">Liste complète des nuances de noir</h2>
+    <div class="color-grid" id="colorGrid">
+      <div class="color-card" data-tag="HTML" onclick="copyHex(this,'#000000')">
+        <div class="color-swatch" style="background:#000000">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">HTML</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Black</span>
+          <span class="color-hex">#000000</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#010203')">
+        <div class="color-swatch" style="background:#010203">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Rich Black (FOGRA39)</span>
+          <span class="color-hex">#010203</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#010B13')">
+        <div class="color-swatch" style="background:#010B13">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Rich Black (FOGRA29)</span>
+          <span class="color-hex">#010B13</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#080808')">
+        <div class="color-swatch" style="background:#080808">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Vampire Black</span>
+          <span class="color-hex">#080808</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#0C090A')">
+        <div class="color-swatch" style="background:#0C090A">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Night</span>
+          <span class="color-hex">#0C090A</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#100C08')">
+        <div class="color-swatch" style="background:#100C08">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Smoky Black</span>
+          <span class="color-hex">#100C08</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#121212')">
+        <div class="color-swatch" style="background:#121212">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Material Dark</span>
+          <span class="color-hex">#121212</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#141414')">
+        <div class="color-swatch" style="background:#141414">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Chinese Black</span>
+          <span class="color-hex">#141414</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#1A1110')">
+        <div class="color-swatch" style="background:#1A1110">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Licorice</span>
+          <span class="color-hex">#1A1110</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#1A2421')">
+        <div class="color-swatch" style="background:#1A2421">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Dark Jungle Green</span>
+          <span class="color-hex">#1A2421</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#1B1B1B')">
+        <div class="color-swatch" style="background:#1B1B1B">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Eerie Black</span>
+          <span class="color-hex">#1B1B1B</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#242124')">
+        <div class="color-swatch" style="background:#242124">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Raisin Black</span>
+          <span class="color-hex">#242124</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#232B2B')">
+        <div class="color-swatch" style="background:#232B2B">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Charleston Green</span>
+          <span class="color-hex">#232B2B</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#253529')">
+        <div class="color-swatch" style="background:#253529">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Black Leather Jacket</span>
+          <span class="color-hex">#253529</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#2A3439')">
+        <div class="color-swatch" style="background:#2A3439">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Gunmetal</span>
+          <span class="color-hex">#2A3439</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#333333')">
+        <div class="color-swatch" style="background:#333333">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Dark Charcoal</span>
+          <span class="color-hex">#333333</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#343434')">
+        <div class="color-swatch" style="background:#343434">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Jet</span>
+          <span class="color-hex">#343434</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#353839')">
+        <div class="color-swatch" style="background:#353839">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Onyx</span>
+          <span class="color-hex">#353839</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#36454F')">
+        <div class="color-swatch" style="background:#36454F">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Charcoal</span>
+          <span class="color-hex">#36454F</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#3B3C36')">
+        <div class="color-swatch" style="background:#3B3C36">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Black Olive</span>
+          <span class="color-hex">#3B3C36</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#3D0C02')">
+        <div class="color-swatch" style="background:#3D0C02">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Black Bean</span>
+          <span class="color-hex">#3D0C02</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#3B444B')">
+        <div class="color-swatch" style="background:#3B444B">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Arsenic</span>
+          <span class="color-hex">#3B444B</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#414A4C')">
+        <div class="color-swatch" style="background:#414A4C">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Outer Space</span>
+          <span class="color-hex">#414A4C</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="" onclick="copyHex(this,'#54626F')">
+        <div class="color-swatch" style="background:#54626F">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Black Coral</span>
+          <span class="color-hex">#54626F</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="HTML" onclick="copyHex(this,'#191970')">
+        <div class="color-swatch" style="background:#191970">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">HTML</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Midnight Blue</span>
+          <span class="color-hex">#191970</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="HTML" onclick="copyHex(this,'#2F4F4F')">
+        <div class="color-swatch" style="background:#2F4F4F">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">HTML</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Dark Slate Gray</span>
+          <span class="color-hex">#2F4F4F</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Brand" onclick="copyHex(this,'#191414')">
+        <div class="color-swatch" style="background:#191414">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Marque</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Spotify Black</span>
+          <span class="color-hex">#191414</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Brand" onclick="copyHex(this,'#24292E')">
+        <div class="color-swatch" style="background:#24292E">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Marque</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">GitHub Dark</span>
+          <span class="color-hex">#24292E</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#0A0A0A')">
+        <div class="color-swatch" style="background:#0A0A0A">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind neutral-950</span>
+          <span class="color-hex">#0A0A0A</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#171717')">
+        <div class="color-swatch" style="background:#171717">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind neutral-900</span>
+          <span class="color-hex">#171717</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#09090B')">
+        <div class="color-swatch" style="background:#09090B">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind zinc-950</span>
+          <span class="color-hex">#09090B</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#18181B')">
+        <div class="color-swatch" style="background:#18181B">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind zinc-900</span>
+          <span class="color-hex">#18181B</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#030712')">
+        <div class="color-swatch" style="background:#030712">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind gray-950</span>
+          <span class="color-hex">#030712</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#111827')">
+        <div class="color-swatch" style="background:#111827">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind gray-900</span>
+          <span class="color-hex">#111827</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#020617')">
+        <div class="color-swatch" style="background:#020617">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind slate-950</span>
+          <span class="color-hex">#020617</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#0F172A')">
+        <div class="color-swatch" style="background:#0F172A">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind slate-900</span>
+          <span class="color-hex">#0F172A</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#0C0A09')">
+        <div class="color-swatch" style="background:#0C0A09">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind stone-950</span>
+          <span class="color-hex">#0C0A09</span>
+        </div>
+      </div>
+      <div class="color-card" data-tag="Tailwind" onclick="copyHex(this,'#1C1917')">
+        <div class="color-swatch" style="background:#1C1917">
+          <span class="copy-hint" style="color:#ffffff">Cliquer pour copier</span> <span class="color-tag">Tailwind</span>
+        </div>
+        <div class="color-info">
+          <span class="color-name">Tailwind stone-900</span>
+          <span class="color-hex">#1C1917</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">Nuances de noir — Tableau de référence hexadécimal</h2>
+    <p class="section-body">Cliquez sur un code hexadécimal ou une pastille de couleur pour le copier dans votre presse-papiers.</p>
+    <div class="color-table-wrap">
+      <table>
+        <thead><tr><th>Aperçu</th><th>Nom</th><th>Code hexadécimal</th><th>RGB</th><th>Catégorie</th></tr></thead>
+        <tbody id="colorTable"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">Comment utiliser les nuances de noir en CSS</h2>
+    <div class="section-body">
+      <p>Chaque nuance de cette page peut être utilisée directement en CSS. Copiez le code hexadécimal et collez-le dans n'importe quelle propriété de couleur CSS : <code>color</code>, <code>background-color</code>, <code>border-color</code>, <code>box-shadow</code> ou <code>outline-color</code>.</p>
+      <p>Pour les effets de transparence, convertissez le code hexadécimal en RVB à l'aide du tableau ci-dessus et utilisez <code>rgba()</code>. Pour un design system, stockez la nuance choisie dans une propriété personnalisée CSS afin de pouvoir la modifier sur tout le site depuis un seul endroit.</p>
+    </div>
+    <div class="code-block">/* Pure black text */
+h1 { color: #000000; }
+
+/* Dark mode surface (softer than pure black) */
+body.dark { background-color: #121212; color: #E5E5E5; }
+
+/* Black overlay with transparency */
+.modal-backdrop { background-color: rgba(0, 0, 0, 0.6); }
+
+/* CSS custom property */
+:root { --surface-dark: #1B1B1B; }</div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">Foire aux questions</h2>
+    <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-q">Quel est le code hexadécimal du noir ?</summary>
+          <div class="faq-a">Le noir pur est <code>#000000</code> (RVB 0, 0, 0), la couleur CSS nommée <code>black</code>. Il peut aussi s'écrire sous la forme abrégée <code>#000</code>.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Quel est le meilleur noir pour le mode sombre ?</summary>
+          <div class="faq-a">La plupart des thèmes sombres évitent le noir pur <code>#000000</code> pour les arrière-plans. Le Material Design de Google recommande <code>#121212</code>, et parmi les alternatives courantes figurent eerie black <code>#1B1B1B</code>, le <code>#0F172A</code> de Tailwind (slate-900) et <code>#18181B</code> (zinc-900). Utilisez un texte gris clair comme <code>#E5E5E5</code> plutôt que du blanc pur pour réduire l'éblouissement.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Qu'est-ce que le rich black ?</summary>
+          <div class="faq-a">Le rich black est un terme d'imprimerie désignant une encre noire mélangée à d'autres encres pour paraître plus profonde que le noir simple. À l'écran, il s'affiche généralement sous la forme d'un bleu-noir très sombre, comme <code>#010B13</code> (FOGRA29) ou <code>#010203</code> (FOGRA39).</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Comment appelle-t-on les différentes nuances de noir ?</summary>
+          <div class="faq-a">Parmi les quasi-noirs nommés, on trouve jet, onyx, eerie black, raisin black, licorice, smoky black, night, vampire black, Charleston green, black olive, black bean, gunmetal et charcoal.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Comment utiliser le noir en CSS ?</summary>
+          <div class="faq-a">Utilisez <code>color: #000;</code> ou <code>color: black;</code> pour un noir uni, et du RVB avec une valeur alpha pour les ombres et les superpositions : <code>background: rgba(0, 0, 0, 0.5);</code>. Pour une couleur de texte plus douce, essayez <code>#1B1B1B</code> ou <code>#111827</code>.</div>
+        </details>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">Plus de collections de nuances de couleurs</h2>
+    <div class="related-grid">
+    <a class="related-card" href="../shades-of-blue/shades-of-blue.html">
+      <div class="related-strip"><div style="background:#000040;height:100%;flex:1"></div><div style="background:#000080;height:100%;flex:1"></div><div style="background:#0000BF;height:100%;flex:1"></div><div style="background:#0000FF;height:100%;flex:1"></div><div style="background:#4040FF;height:100%;flex:1"></div><div style="background:#8080FF;height:100%;flex:1"></div><div style="background:#BFBFFF;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de bleu</div>
+    </a>
+    <a class="related-card" href="../shades-of-green/shades-of-green.html">
+      <div class="related-strip"><div style="background:#004000;height:100%;flex:1"></div><div style="background:#008000;height:100%;flex:1"></div><div style="background:#00BF00;height:100%;flex:1"></div><div style="background:#00FF00;height:100%;flex:1"></div><div style="background:#40FF40;height:100%;flex:1"></div><div style="background:#80FF80;height:100%;flex:1"></div><div style="background:#BFFFBF;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de vert</div>
+    </a>
+    <a class="related-card" href="../shades-of-red/shades-of-red.html">
+      <div class="related-strip"><div style="background:#400000;height:100%;flex:1"></div><div style="background:#800000;height:100%;flex:1"></div><div style="background:#BF0000;height:100%;flex:1"></div><div style="background:#FF0000;height:100%;flex:1"></div><div style="background:#FF4040;height:100%;flex:1"></div><div style="background:#FF8080;height:100%;flex:1"></div><div style="background:#FFBFBF;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de rouge</div>
+    </a>
+    <a class="related-card" href="../shades-of-purple/shades-of-purple.html">
+      <div class="related-strip"><div style="background:#1B0040;height:100%;flex:1"></div><div style="background:#370080;height:100%;flex:1"></div><div style="background:#5200BF;height:100%;flex:1"></div><div style="background:#6E00FF;height:100%;flex:1"></div><div style="background:#9240FF;height:100%;flex:1"></div><div style="background:#B680FF;height:100%;flex:1"></div><div style="background:#DBBFFF;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de violet</div>
+    </a>
+    <a class="related-card" href="../shades-of-yellow/shades-of-yellow.html">
+      <div class="related-strip"><div style="background:#403C00;height:100%;flex:1"></div><div style="background:#807800;height:100%;flex:1"></div><div style="background:#BFB400;height:100%;flex:1"></div><div style="background:#FFF000;height:100%;flex:1"></div><div style="background:#FFF440;height:100%;flex:1"></div><div style="background:#FFF780;height:100%;flex:1"></div><div style="background:#FFFBBF;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de jaune</div>
+    </a>
+    <a class="related-card" href="../shades-of-pink/shades-of-pink.html">
+      <div class="related-strip"><div style="background:#500724;height:100%;flex:1"></div><div style="background:#9D174D;height:100%;flex:1"></div><div style="background:#DB2777;height:100%;flex:1"></div><div style="background:#FF1493;height:100%;flex:1"></div><div style="background:#FF69B4;height:100%;flex:1"></div><div style="background:#FFB6C1;height:100%;flex:1"></div><div style="background:#FFE4E1;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de rose</div>
+    </a>
+    <a class="related-card" href="../shades-of-orange/shades-of-orange.html">
+      <div class="related-strip"><div style="background:#431407;height:100%;flex:1"></div><div style="background:#9A3412;height:100%;flex:1"></div><div style="background:#CC5500;height:100%;flex:1"></div><div style="background:#FF7F00;height:100%;flex:1"></div><div style="background:#FFA500;height:100%;flex:1"></div><div style="background:#FDBA74;height:100%;flex:1"></div><div style="background:#FFE5B4;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances d'orange</div>
+    </a>
+    <a class="related-card" href="../shades-of-gray/shades-of-gray.html">
+      <div class="related-strip"><div style="background:#1F2937;height:100%;flex:1"></div><div style="background:#36454F;height:100%;flex:1"></div><div style="background:#696969;height:100%;flex:1"></div><div style="background:#808080;height:100%;flex:1"></div><div style="background:#A9A9A9;height:100%;flex:1"></div><div style="background:#D3D3D3;height:100%;flex:1"></div><div style="background:#F5F5F5;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de gris</div>
+    </a>
+    <a class="related-card" href="../shades-of-brown/shades-of-brown.html">
+      <div class="related-strip"><div style="background:#3D2B1F;height:100%;flex:1"></div><div style="background:#654321;height:100%;flex:1"></div><div style="background:#8B4513;height:100%;flex:1"></div><div style="background:#964B00;height:100%;flex:1"></div><div style="background:#D2691E;height:100%;flex:1"></div><div style="background:#D2B48C;height:100%;flex:1"></div><div style="background:#F5DEB3;height:100%;flex:1"></div></div>
+      <div class="related-label">Nuances de marron</div>
+    </a>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast">&#10003; Code hex copié !</div>
+<script>
+// Color data
+var colorData = [["Black", "#000000", "HTML"], ["Rich Black (FOGRA39)", "#010203", ""], ["Rich Black (FOGRA29)", "#010B13", ""], ["Vampire Black", "#080808", ""], ["Night", "#0C090A", ""], ["Smoky Black", "#100C08", ""], ["Material Dark", "#121212", ""], ["Chinese Black", "#141414", ""], ["Licorice", "#1A1110", ""], ["Dark Jungle Green", "#1A2421", ""], ["Eerie Black", "#1B1B1B", ""], ["Raisin Black", "#242124", ""], ["Charleston Green", "#232B2B", ""], ["Black Leather Jacket", "#253529", ""], ["Gunmetal", "#2A3439", ""], ["Dark Charcoal", "#333333", ""], ["Jet", "#343434", ""], ["Onyx", "#353839", ""], ["Charcoal", "#36454F", ""], ["Black Olive", "#3B3C36", ""], ["Black Bean", "#3D0C02", ""], ["Arsenic", "#3B444B", ""], ["Outer Space", "#414A4C", ""], ["Black Coral", "#54626F", ""], ["Midnight Blue", "#191970", "HTML"], ["Dark Slate Gray", "#2F4F4F", "HTML"], ["Spotify Black", "#191414", "Brand"], ["GitHub Dark", "#24292E", "Brand"], ["Tailwind neutral-950", "#0A0A0A", "Tailwind"], ["Tailwind neutral-900", "#171717", "Tailwind"], ["Tailwind zinc-950", "#09090B", "Tailwind"], ["Tailwind zinc-900", "#18181B", "Tailwind"], ["Tailwind gray-950", "#030712", "Tailwind"], ["Tailwind gray-900", "#111827", "Tailwind"], ["Tailwind slate-950", "#020617", "Tailwind"], ["Tailwind slate-900", "#0F172A", "Tailwind"], ["Tailwind stone-950", "#0C0A09", "Tailwind"], ["Tailwind stone-900", "#1C1917", "Tailwind"]];
+
+// Build reference table
+(function() {
+  var tb = document.getElementById('colorTable');
+  if (!tb) return;
+  colorData.forEach(function(c) {
+    var name = c[0], hex = c[1], tag = c[2] || '';
+    var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    var rgb = m ? 'rgb('+parseInt(m[1],16)+', '+parseInt(m[2],16)+', '+parseInt(m[3],16)+')' : '';
+    var hexUpper = hex.toUpperCase();
+    var tr = document.createElement('tr');
+    tr.dataset.tag = tag;
+    tr.innerHTML =
+      '<td><span class="td-swatch" style="background:' + hex + '"></span></td>' +
+      '<td>' + name + '</td>' +
+      '<td><span class="td-hex">' + hexUpper + '</span></td>' +
+      '<td class="td-rgb">' + rgb + '</td>' +
+      '<td>' + (tag || '&mdash;') + '</td>';
+    // Use IIFE to capture hexUpper in closure
+    (function(h) {
+      tr.querySelector('.td-swatch').addEventListener('click', function() { doCopy(h, showToast); });
+      tr.querySelector('.td-hex').addEventListener('click', function() { doCopy(h, showToast); });
+    })(hexUpper);
+    tb.appendChild(tr);
+  });
+})();
+
+// Filter — reads data-tag attribute written into HTML at build time
+function filterColors(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var count = 0;
+  document.querySelectorAll('#colorGrid .color-card').forEach(function(card) {
+    var cardTag = card.getAttribute('data-tag') || '';
+    var show = tag === 'all' || cardTag === tag;
+    card.style.display = show ? '' : 'none';
+    if (show) count++;
+  });
+  var el = document.getElementById('colorCount');
+  if (el) el.textContent = count + ' couleurs';
+  document.querySelectorAll('#colorTable tr').forEach(function(row) {
+    row.style.display = (tag === 'all' || (row.dataset.tag || '') === tag) ? '' : 'none';
+  });
+}
+
+// Copy from grid card (called via onclick attribute in HTML)
+function copyHex(card, hex) {
+  doCopy(hex.toUpperCase(), function() {
+    card.classList.add('copied');
+    setTimeout(function() { card.classList.remove('copied'); }, 1800);
+    showToast();
+  });
+}
+
+// Clipboard API with execCommand fallback
+function doCopy(text, cb) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { if(cb) cb(); }).catch(function() {
+      fallbackCopy(text); if(cb) cb();
+    });
+  } else {
+    fallbackCopy(text);
+    if (cb) cb();
+  }
+}
+
+function fallbackCopy(text) {
+  var el = document.createElement('textarea');
+  el.value = text;
+  el.style.cssText = 'position:fixed;top:-999px;left:-999px;opacity:0';
+  document.body.appendChild(el);
+  el.focus(); el.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(el);
+}
+
+function showToast() {
+  var t = document.getElementById('toast');
+  if (!t) return;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2000);
+}
+
+// Sidebar toggle
+function sbToggle() {
+  var open = document.body.classList.toggle('sb-open');
+  var ov = document.getElementById('sbOverlay');
+  if (ov) ov.classList.toggle('visible', open);
+}
+function sbClose() {
+  document.body.classList.remove('sb-open');
+  var ov = document.getElementById('sbOverlay');
+  if (ov) ov.classList.remove('visible');
+}
+
+// Mark active nav link based on current URL
+(function() {
+  var path = window.location.pathname.replace(/\/$/, '');
+  document.querySelectorAll('.sb-link').forEach(function(a) {
+    if (a.getAttribute('href') === path) a.classList.add('active');
+  });
+})();
+
+// Theme persistence
+(function() {
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch(e) {}
+})();
+document.getElementById('themeBtn').addEventListener('click', function() {
+  var l = document.documentElement.classList.toggle('light');
+  try { localStorage.setItem('theme', l ? 'light' : 'dark'); } catch(e) {}
+});
+var sbt = document.getElementById('sbThemeBtn');
+if (sbt) sbt.addEventListener('click', function() {
+  var l = document.documentElement.classList.toggle('light');
+  try { localStorage.setItem('theme', l ? 'light' : 'dark'); } catch(e) {}
+});
+</script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>
